@@ -10,13 +10,14 @@
     --card:#ffffff;
     --text:#0f172a;
     --muted:#475569;
-    --border:#e2e8f0;
+    --border:#cbd5e1;
     --primary:#2563eb;
     --primary-2:#1d4ed8;
     --success:#16a34a;
     --danger:#dc2626;
-    --warning:#d97706;
     --purple:#7c3aed;
+    --margin-line:#ef4444;
+    --rule-line:#dbeafe;
     --radius:14px;
     --shadow:0 10px 25px rgba(15,23,42,0.06);
   }
@@ -28,21 +29,21 @@
     color:var(--text);
     min-height:100vh;
   }
-  .app{max-width:980px;margin:0 auto;padding:14px 14px 48px}
+  .app{max-width:1120px;margin:0 auto;padding:12px 12px 52px}
   header{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
     background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
-    padding:12px 16px;box-shadow:var(--shadow);position:sticky;top:10px;z-index:20;
+    padding:12px 14px;box-shadow:var(--shadow);position:sticky;top:8px;z-index:20;
   }
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-0.2px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;cursor:pointer}
   .brand-badge{
     width:36px;height:36px;border-radius:10px;
     background:linear-gradient(135deg, var(--primary), var(--purple));
     color:#fff;display:grid;place-items:center;font-size:18px;
   }
-  .top-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .top-actions{display:flex;gap:7px;flex-wrap:wrap}
   button{
-    border:1px solid transparent;border-radius:10px;padding:9px 13px;font-size:14px;
+    border:1px solid transparent;border-radius:10px;padding:8px 12px;font-size:13.5px;
     font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
     transition:all .15s ease;font-family:inherit;
   }
@@ -51,105 +52,182 @@
   .btn-primary:hover{background:var(--primary-2)}
   .btn-success{background:var(--success);color:#fff}
   .btn-danger{background:var(--danger);color:#fff}
-  .btn-warning{background:var(--warning);color:#fff}
   .btn-purple{background:var(--purple);color:#fff}
   .btn-ghost{background:#f1f5f9;color:var(--text);border-color:var(--border)}
   .btn-ghost:hover{background:#e2e8f0}
   .btn-sm{padding:6px 10px;font-size:12.5px;border-radius:8px}
+  .btn-active{outline:2px solid var(--primary);background:#dbeafe !important;color:#1e3a8a !important}
 
   .card{
     background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
-    padding:16px;box-shadow:var(--shadow);margin-top:14px;
+    padding:14px;box-shadow:var(--shadow);margin-top:12px;
   }
 
-  /* Home Menu */
-  .home-wrap{position:relative;overflow:hidden;min-height:420px;display:flex;flex-direction:column;justify-content:center}
+  /* Home */
+  .home-wrap{position:relative;overflow:hidden;min-height:390px;display:flex;flex-direction:column;justify-content:center}
   .watermark-layer{
     position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
     pointer-events:none;z-index:0;opacity:0.08;
   }
-  .watermark-layer img{
-    max-width:75%;max-height:75%;object-fit:contain;border-radius:20px;
-  }
+  .watermark-layer img{max-width:75%;max-height:75%;object-fit:contain}
   .home-content{position:relative;z-index:1}
   .home-title{text-align:center;margin:0 0 6px;font-size:24px;font-weight:800}
-  .home-sub{text-align:center;margin:0 0 22px;color:var(--muted);font-size:14px}
+  .home-sub{text-align:center;margin:0 0 20px;color:var(--muted);font-size:14px}
   .menu-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:12px}
   .menu-btn{
-    padding:18px 14px;border-radius:14px;background:#f8fafc;border:1px solid var(--border);
-    display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;
-    color:var(--text);box-shadow:0 4px 12px rgba(15,23,42,0.03);
+    padding:16px 14px;border-radius:14px;background:#f8fafc;border:1px solid var(--border);
+    display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;color:var(--text);
   }
   .menu-btn:hover{border-color:var(--primary);background:#eff6ff;transform:translateY(-2px)}
-  .menu-icon{font-size:24px}
+  .menu-icon{font-size:22px}
   .menu-label{font-size:16px;font-weight:800}
   .menu-desc{font-size:12.5px;color:var(--muted);font-weight:500}
 
-  /* Toolbar & Inputs */
-  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
-  .toolbar-left, .toolbar-right{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  input[type="text"], input[type="number"], input[type="date"], select, textarea{
-    width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:9px;
-    font-size:14px;font-family:inherit;background:#fff;color:var(--text);
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .toolbar-left, .toolbar-right{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  input[type="text"], input[type="number"], input[type="date"], select{
+    padding:7px 9px;border:1px solid var(--border);border-radius:8px;
+    font-size:13.5px;font-family:inherit;background:#fff;color:var(--text);
   }
-  input:focus, select:focus, textarea:focus{outline:none;border-color:var(--primary)}
-  .title-input{font-size:17px !important;font-weight:800 !important;max-width:420px}
+  input:focus, select:focus{outline:none;border-color:var(--primary)}
+  .title-input{width:100%;max-width:380px;font-size:16px !important;font-weight:800 !important}
 
-  /* Market Table */
-  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
-  table{width:100%;border-collapse:collapse;min-width:680px;background:#fff}
-  th, td{border-bottom:1px solid var(--border);padding:8px 8px;text-align:left;vertical-align:middle}
-  th{background:#f8fafc;font-size:13px;color:var(--muted);font-weight:800}
-  td input, td select{padding:7px 8px;font-size:13.5px}
-  .qtybox{width:85px !important}
-  .ratebox{width:95px !important}
-  .unitbox{width:88px !important}
-  .total-cell{font-weight:800;color:#0f172a;white-space:nowrap}
-  .total-input{width:115px !important;font-weight:800;color:#15803d;background:#f0fdf4 !important}
+  /* Market Ledger */
+  .ledger-sheet{
+    position:relative;
+    background-color:#fffdf7;
+    background-image:repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 39px,
+      var(--rule-line) 39px,
+      var(--rule-line) 40px
+    );
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+    overflow-x:auto;
+  }
+  .ledger-sheet.with-margin::before{
+    content:"";
+    position:absolute;
+    top:0;bottom:0;
+    left:46px;
+    width:2px;
+    background:var(--margin-line);
+    z-index:3;
+    pointer-events:none;
+  }
+  .ledger-table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:860px;
+    background:transparent;
+    position:relative;
+    z-index:2;
+  }
+  .ledger-table th{
+    background:#f1f5f9;color:#334155;font-size:12.5px;font-weight:800;
+    padding:8px 6px;border-bottom:2px solid #94a3b8;border-right:1px solid #cbd5e1;text-align:left;
+  }
+  .ledger-table td{
+    height:40px;padding:2px 5px;border-bottom:1px solid var(--rule-line);
+    border-right:1px solid #e2e8f0;vertical-align:middle;background:transparent;
+  }
+  .ledger-table td:last-child, .ledger-table th:last-child{border-right:none}
+  .row-num{width:46px;text-align:center !important;font-weight:800;color:#64748b;font-size:13px}
+  .cell-inline{display:flex;align-items:center;gap:4px}
+  .cell-inline input.num-sm{width:68px;padding:5px 6px;background:rgba(255,255,255,0.88)}
+  .cell-inline select{padding:5px 4px;font-size:12px;background:rgba(255,255,255,0.94);max-width:108px}
+  .item-input, .extra-col-input{width:100%;padding:5px 7px;background:rgba(255,255,255,0.88)}
+  .total-input{width:106px;padding:5px 7px;font-weight:800;color:#15803d;background:rgba(240,253,244,0.92) !important}
 
   .summary-box{
     display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
-    margin-top:14px;padding:14px;border-radius:12px;background:#f8fafc;border:1px solid var(--border);
+    margin-top:12px;padding:12px 14px;border-radius:12px;background:#f8fafc;border:1px solid var(--border);
   }
-  .grand-total{font-size:20px;font-weight:900;color:var(--primary-2)}
+  .grand-total{font-size:19px;font-weight:900;color:var(--primary-2)}
 
-  /* Note Editor */
+  /* Note Editor with Custom Drawn Margins */
   .color-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
   .color-dot{
     width:24px;height:24px;border-radius:50%;border:2px solid #fff;
     box-shadow:0 0 0 1px #94a3b8;cursor:pointer;padding:0;
   }
-  .note-editor{
-    min-height:220px;border:1px solid #cbd5e1;border-radius:12px;padding:14px;
-    background:#fff;line-height:1.7;font-size:15px;outline:none;
+  .note-canvas-wrap{
+    position:relative;
+    min-height:300px;
+    background-color:#fffdf7;
+    background-image:repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      var(--rule-line) 31px,
+      var(--rule-line) 32px
+    );
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+    overflow:hidden;
   }
-  .note-editor:focus{border-color:var(--primary)}
+  .custom-margins-layer{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:2;
+  }
+  .v-margin-line{
+    position:absolute;
+    top:0;bottom:0;
+    width:2px;
+    background:var(--margin-line);
+    opacity:0.85;
+  }
+  .h-margin-line{
+    position:absolute;
+    left:0;right:0;
+    height:2px;
+    background:var(--margin-line);
+    opacity:0.85;
+  }
+  .note-paper{
+    position:relative;
+    z-index:3;
+    min-height:300px;
+    padding:12px 16px 20px 58px;
+    line-height:32px;
+    font-size:15.5px;
+    outline:none;
+    background:transparent;
+  }
+  .note-paper mark.hl{
+    background:#fef08a;
+    color:#0f172a;
+    padding:1px 2px;
+    border-radius:3px;
+  }
+
   .attach-preview{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
   .attach-item{position:relative;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#f8fafc}
-  .attach-item img{display:block;max-width:170px;max-height:140px;object-fit:cover}
+  .attach-item img{display:block;max-width:160px;max-height:130px;object-fit:cover}
   .attach-del{
     position:absolute;top:4px;right:4px;background:rgba(220,38,38,0.9);color:#fff;
     border-radius:999px;width:22px;height:22px;padding:0;justify-content:center;font-size:12px;
   }
 
-  /* Saved List */
-  .saved-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));gap:12px}
+  /* Saved & Age */
+  .saved-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));gap:12px}
   .saved-card{
     border:1px solid var(--border);border-radius:12px;padding:12px;background:#f8fafc;
     display:flex;flex-direction:column;justify-content:space-between;gap:10px;
   }
   .saved-meta{font-size:12px;color:var(--muted)}
-  .saved-title{font-size:16px;font-weight:800;margin:2px 0}
-  .badge{
-    display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:800;
-  }
+  .saved-title{font-size:16px;font-weight:800;margin:4px 0}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:800}
   .badge-market{background:#dbeafe;color:#1d4ed8}
   .badge-note{background:#ede9fe;color:#6d28d9}
 
-  /* Age Calculator */
   .age-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:12px}
   .age-result{
-    margin-top:16px;padding:16px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;
+    margin-top:14px;padding:14px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;
     font-size:17px;font-weight:800;color:#1e3a8a;
   }
 
@@ -165,7 +243,7 @@
 <body>
 <div class="app">
   <header>
-    <div class="brand" onclick="showView('home')" style="cursor:pointer">
+    <div class="brand" onclick="showView('home')">
       <div class="brand-badge">হ</div>
       <div>হিসাব নোট</div>
     </div>
@@ -174,35 +252,36 @@
       <button class="btn-primary btn-sm" onclick="newMarket()">🛒 নতুন বাজার</button>
       <button class="btn-purple btn-sm" onclick="newNote()">📝 নতুন নোট</button>
       <button class="btn-ghost btn-sm" onclick="showView('saved')">📂 সেভ ফাইল</button>
+      <button class="btn-ghost btn-sm" onclick="showView('age')">🎂 বয়স</button>
     </div>
   </header>
 
-  <!-- HOME VIEW -->
+  <!-- HOME -->
   <section id="view-home" class="card home-wrap">
     <div class="watermark-layer" id="watermarkBox"></div>
     <div class="home-content">
       <h1 class="home-title">হিসাব নোট</h1>
-      <p class="home-sub">বাজারের হিসাব, মন/কেজি লট হিসাব, নোট ও বয়স ক্যালকুলেটর — সব একসাথে</p>
+      <p class="home-sub">কাস্টম মার্জিন, সারি-কলাম নিয়ন্ত্রণ, একক/লট দাম হিসাব, নোট ও বয়স ক্যালকুলেটর</p>
       <div class="menu-grid">
         <button class="menu-btn" onclick="newMarket()">
           <span class="menu-icon">🛒</span>
           <span class="menu-label">বাজারের লিস্ট</span>
-          <span class="menu-desc">কেজি, মন, পিস, হালি, লিটার বা প্যাকেটে হিসাব করুন</span>
+          <span class="menu-desc">ইচ্ছামতো সারি ও কলাম, গ্রাম/কেজি/মন/টন একক ও লট দর</span>
         </button>
         <button class="menu-btn" onclick="newNote()">
           <span class="menu-icon">📝</span>
           <span class="menu-label">নতুন নোট যোগ করুন</span>
-          <span class="menu-desc">রঙিন হাইলাইট ও ছবি যুক্ত করে নোট লিখুন</span>
+          <span class="menu-desc">নিজের ইচ্ছামতো মার্জিন টানুন ও হাইলাইট শুরু/বন্ধ করুন</span>
         </button>
         <button class="menu-btn" onclick="showView('saved')">
           <span class="menu-icon">📂</span>
           <span class="menu-label">সেভ করা ফাইল</span>
-          <span class="menu-desc">সংরক্ষিত বাজার ও নোট দেখুন, এডিট বা ডিলিট করুন</span>
+          <span class="menu-desc">সংরক্ষিত বাজার ও নোট খুলুন বা মুছুন</span>
         </button>
         <button class="menu-btn" onclick="showView('age')">
           <span class="menu-icon">🎂</span>
           <span class="menu-label">বয়স ক্যালকুলেটর</span>
-          <span class="menu-desc">জন্ম তারিখ থেকে বছর, মাস ও দিন বের করুন</span>
+          <span class="menu-desc">জন্ম তারিখ থেকে বছর, মাস, দিন ও জন্মবার বের করুন</span>
         </button>
       </div>
     </div>
@@ -211,36 +290,30 @@
   <!-- MARKET VIEW -->
   <section id="view-market" class="card hidden">
     <div class="toolbar">
-      <div class="toolbar-left">
-        <input type="text" id="marketTitle" class="title-input" placeholder="বাজার বা লটের শিরোনাম (যেমন: আজকের বাজার / ধান বা লাকড়ির হিসাব)" />
+      <div class="toolbar-left" style="flex:1">
+        <input type="text" id="marketTitle" class="title-input" placeholder="বাজার বা লটের শিরোনাম..." />
       </div>
       <div class="toolbar-right no-print">
-        <button class="btn-primary btn-sm" onclick="addMarketRow()">➕ নতুন রো</button>
-        <button class="btn-success btn-sm" onclick="saveMarket()">💾 সেভ করুন</button>
+        <button id="marketMarginBtn" class="btn-ghost btn-sm btn-active" onclick="toggleMarketMargin()">📏 মার্জিন: চালু</button>
+        <button class="btn-primary btn-sm" onclick="addMarketRow()">➕ নতুন সারি</button>
+        <button class="btn-danger btn-sm" onclick="removeLastRow()">➖ শেষ সারি</button>
+        <button class="btn-ghost btn-sm" onclick="addCustomColumn()">◫ নতুন কলাম</button>
+        <button class="btn-ghost btn-sm" onclick="removeCustomColumn()">✕ শেষ কলাম</button>
+        <button class="btn-success btn-sm" onclick="saveMarket()">💾 সেভ</button>
         <button class="btn-ghost btn-sm" onclick="window.print()">🖨️ প্রিন্ট</button>
       </div>
     </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th style="width:42px">#</th>
-            <th>পণ্যের নাম</th>
-            <th style="width:95px">পরিমাণ</th>
-            <th style="width:105px">একক</th>
-            <th style="width:110px">দর (৳)</th>
-            <th style="width:130px">মোট টাকা (৳)</th>
-            <th class="no-print" style="width:52px">মুছুন</th>
-          </tr>
-        </thead>
+    <div id="marketSheet" class="ledger-sheet with-margin">
+      <table class="ledger-table">
+        <thead id="marketHead"></thead>
         <tbody id="marketBody"></tbody>
       </table>
     </div>
 
     <div class="summary-box">
-      <div>
-        <div style="font-size:12.5px;color:var(--muted)">নোট: পরিমাণ ও দর দিলে মোট টাকা হবে, আবার মোট টাকা বসালে স্বয়ংক্রিয়ভাবে দর হিসাব হবে। (১ মন = ৪০ কেজি)</div>
+      <div style="font-size:12.5px;color:var(--muted)">
+        দরের ঘরে টাকা এবং কত কেজি/গ্রাম/মন/টন-এর দাম তা সিলেক্ট করুন (যেমন: ৫ কেজি ৫০০ টাকা হলে পরিমাণ ৫ ও একক কেজি দিন)। (১ কেজি = ১০০০ গ্রাম, ১ মন = ৪০ কেজি, ১ টন = ১০০০ কেজি)
       </div>
       <div class="grand-total">সর্বমোট: <span id="grandTotal">0.00</span> ৳</div>
     </div>
@@ -249,64 +322,82 @@
   <!-- NOTE VIEW -->
   <section id="view-note" class="card hidden">
     <div class="toolbar">
-      <div class="toolbar-left">
+      <div class="toolbar-left" style="flex:1">
         <input type="text" id="noteTitle" class="title-input" placeholder="নোটের শিরোনাম লিখুন..." />
       </div>
       <div class="toolbar-right no-print">
         <label class="btn-ghost btn-sm" style="cursor:pointer">
-          🖼️ ছবি যুক্ত করুন
+          🖼️ ছবি
           <input type="file" id="noteImageInput" accept="image/*" multiple style="display:none" onchange="handleNoteImages(event)" />
         </label>
-        <button class="btn-success btn-sm" onclick="saveNote()">💾 নোট সেভ করুন</button>
+        <button class="btn-success btn-sm" onclick="saveNote()">💾 সেভ</button>
+      </div>
+    </div>
+
+    <!-- Custom Margin Controls -->
+    <div class="toolbar no-print" style="background:#f8fafc;padding:8px 10px;border-radius:10px;border:1px solid var(--border)">
+      <div class="toolbar-left">
+        <span style="font-size:12.5px;font-weight:800;color:#334155">📏 মার্জিন টানুন:</span>
+        <select id="marginDir" style="width:auto">
+          <option value="v">উল্লম্ব (বাম-ডান)</option>
+          <option value="h">অনুভূমিক (উপর-নিচ)</option>
+        </select>
+        <input type="number" id="marginPos" min="5" max="95" value="15" style="width:74px" title="শতাংশ (%)" />
+        <span style="font-size:12.5px;font-weight:700">%</span>
+        <button type="button" class="btn-primary btn-sm" onclick="addCustomMargin()">+ মার্জিন যোগ</button>
+        <button type="button" class="btn-danger btn-sm" onclick="undoCustomMargin()">↩ শেষ মার্জিন বাদ</button>
+        <button type="button" class="btn-ghost btn-sm" onclick="clearCustomMargins()">সব মার্জিন মুছুন</button>
       </div>
     </div>
 
     <div class="color-bar no-print">
-      <span style="font-size:13px;color:var(--muted);font-weight:700">টেক্সট কালার:</span>
-      <button type="button" class="color-dot" style="background:#0f172a" onclick="formatText('foreColor','#0f172a')" title="কালো"></button>
-      <button type="button" class="color-dot" style="background:#dc2626" onclick="formatText('foreColor','#dc2626')" title="লাল"></button>
-      <button type="button" class="color-dot" style="background:#16a34a" onclick="formatText('foreColor','#16a34a')" title="সবুজ"></button>
-      <button type="button" class="color-dot" style="background:#2563eb" onclick="formatText('foreColor','#2563eb')" title="নীল"></button>
-      <button type="button" class="color-dot" style="background:#d97706" onclick="formatText('foreColor','#d97706')" title="হলুদ/কমলা"></button>
-      <button type="button" class="color-dot" style="background:#7c3aed" onclick="formatText('foreColor','#7c3aed')" title="বেগুনি"></button>
-      <button type="button" class="btn-ghost btn-sm" onclick="formatText('hiliteColor','#fef08a')">🖍️ হাইলাইট</button>
-      <button type="button" class="btn-ghost btn-sm" onclick="formatText('bold')"><b>B</b></button>
-      <button type="button" class="btn-ghost btn-sm" onclick="formatText('removeFormat')">ক্লিয়ার ফরম্যাট</button>
+      <span style="font-size:12.5px;color:var(--muted);font-weight:700">রং:</span>
+      <button type="button" class="color-dot" style="background:#0f172a" onclick="setTextColor('#0f172a')" title="কালো"></button>
+      <button type="button" class="color-dot" style="background:#dc2626" onclick="setTextColor('#dc2626')" title="লাল"></button>
+      <button type="button" class="color-dot" style="background:#16a34a" onclick="setTextColor('#16a34a')" title="সবুজ"></button>
+      <button type="button" class="color-dot" style="background:#2563eb" onclick="setTextColor('#2563eb')" title="নীল"></button>
+      <button type="button" class="color-dot" style="background:#d97706" onclick="setTextColor('#d97706')" title="কমলা"></button>
+      <button type="button" class="color-dot" style="background:#7c3aed" onclick="setTextColor('#7c3aed')" title="বেগুনি"></button>
+
+      <button type="button" id="hlToggleBtn" class="btn-ghost btn-sm" onclick="toggleHighlightMode()">🖍️ হাইলাইট: বন্ধ</button>
+      <button type="button" class="btn-ghost btn-sm" onclick="clearHighlightOnSelection()">হাইলাইট মুছুন</button>
+      <button type="button" class="btn-ghost btn-sm" onclick="document.execCommand('bold')"><b>B</b></button>
     </div>
 
-    <div id="noteEditor" class="note-editor" contenteditable="true" data-placeholder="এখানে আপনার নোট লিখুন..."></div>
+    <div id="noteCanvasWrap" class="note-canvas-wrap">
+      <div id="customMarginsLayer" class="custom-margins-layer"></div>
+      <div id="noteEditor" class="note-paper" contenteditable="true" oninput="handleNoteInput(event)" onclick="handleNoteClick(event)"></div>
+    </div>
     <div id="noteAttachments" class="attach-preview"></div>
   </section>
 
   <!-- SAVED VIEW -->
   <section id="view-saved" class="card hidden">
     <div class="toolbar">
-      <div class="toolbar-left">
-        <h2 style="margin:0;font-size:19px">📂 সেভ করা ফাইলসমূহ</h2>
-      </div>
+      <h2 style="margin:0;font-size:18px">📂 সেভ করা ফাইলসমূহ</h2>
       <div class="toolbar-right">
-        <select id="savedFilter" onchange="renderSavedList()" style="width:auto">
+        <select id="savedFilter" onchange="renderSavedList()">
           <option value="all">সব ফাইল</option>
           <option value="market">শুধু বাজারের হিসাব</option>
           <option value="note">শুধু নোট</option>
         </select>
-        <input type="text" id="savedSearch" oninput="renderSavedList()" placeholder="শিরোনাম দিয়ে খুঁজুন..." style="width:190px" />
+        <input type="text" id="savedSearch" oninput="renderSavedList()" placeholder="খুঁজুন..." style="width:160px" />
       </div>
     </div>
     <div id="savedList" class="saved-grid"></div>
   </section>
 
-  <!-- AGE CALCULATOR VIEW -->
+  <!-- AGE VIEW -->
   <section id="view-age" class="card hidden">
-    <h2 style="margin:0 0 12px;font-size:19px">🎂 বয়স ক্যালকুলেটর</h2>
+    <h2 style="margin:0 0 12px;font-size:18px">🎂 বয়স ক্যালকুলেটর</h2>
     <div class="age-grid">
       <div>
         <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">জন্ম তারিখ</label>
-        <input type="date" id="birthDate" />
+        <input type="date" id="birthDate" style="width:100%" />
       </div>
       <div>
         <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">হিসাবের তারিখ (আজ বা যেকোনো দিন)</label>
-        <input type="date" id="targetDate" />
+        <input type="date" id="targetDate" style="width:100%" />
       </div>
     </div>
     <div style="margin-top:12px">
@@ -317,10 +408,9 @@
 </div>
 
 <script>
-const MARKET_KEY = "hisab_markets_v4";
-const NOTE_KEY = "hisab_notes_v4";
+const MARKET_KEY = "hisab_markets_v6";
+const NOTE_KEY = "hisab_notes_v6";
 
-// ছোট ও হালকা SVG ওয়াটারমার্ক
 const WATERMARK_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220">
   <rect x="10" y="10" width="400" height="200" rx="24" fill="none" stroke="#1e293b" stroke-width="3" stroke-dasharray="10 8"/>
@@ -328,13 +418,33 @@ const WATERMARK_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
   <text x="210" y="145" text-anchor="middle" font-size="18" fill="#334155" font-family="sans-serif">MD. Bayazid Hossen</text>
 </svg>`);
 
+const WEEKDAYS_BN = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+
+const WEIGHT_IN_GRAM = {
+  "গ্রাম": 1,
+  "১০০ গ্রাম": 100,
+  "২৫০ গ্রাম": 250,
+  "৫০০ গ্রাম": 500,
+  "কেজি": 1000,
+  "মন": 40000,
+  "টন": 1000000
+};
+
+const QTY_UNITS = ["কেজি", "গ্রাম", "১০০ গ্রাম", "২৫০ গ্রাম", "৫০০ গ্রাম", "মন", "টন", "পিস", "হালি", "লিটার", "প্যাকেট"];
+const RATE_UNITS = ["কেজি", "গ্রাম", "১০০ গ্রাম", "২৫০ গ্রাম", "৫০০ গ্রাম", "মন", "টন", "পিস", "হালি", "লিটার", "প্যাকেট", "লট"];
+
 let currentMarketId = null;
 let currentNoteId = null;
 let currentNoteImages = [];
+let marketMarginOn = true;
+let customColumns = [];
+let customMargins = [{ dir: "v", pos: 14 }];
+let highlightActive = false;
+let activeMarkEl = null;
 
 function initWatermark(){
-  const box = document.getElementById("watermarkBox");
-  box.innerHTML = `<img src="${WATERMARK_SVG}" alt="Watermark" />`;
+  document.getElementById("watermarkBox").innerHTML = `<img src="${WATERMARK_SVG}" alt="Watermark" />`;
+  renderCustomMargins();
 }
 
 function showView(name){
@@ -344,20 +454,29 @@ function showView(name){
   if(name === "saved") renderSavedList();
   if(name === "age"){
     const tInput = document.getElementById("targetDate");
-    if(!tInput.value){
-      tInput.value = new Date().toISOString().split("T")[0];
-    }
+    if(!tInput.value) tInput.value = new Date().toISOString().split("T")[0];
   }
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
-// ---------- MARKET LOGIC (with মন, কেজি, দ্বিমুখী হিসাব) ----------
+// ---------- MARKET TABLE: ROWS, COLUMNS & LOT/UNIT RATE ----------
+function toggleMarketMargin(){
+  marketMarginOn = !marketMarginOn;
+  const sheet = document.getElementById("marketSheet");
+  const btn = document.getElementById("marketMarginBtn");
+  sheet.classList.toggle("with-margin", marketMarginOn);
+  btn.textContent = marketMarginOn ? "📏 মার্জিন: চালু" : "📏 মার্জিন: বন্ধ";
+  btn.classList.toggle("btn-active", marketMarginOn);
+}
+
 function newMarket(existingData = null){
   currentMarketId = existingData ? existingData.id : null;
   document.getElementById("marketTitle").value = existingData ? existingData.title : "";
+  customColumns = existingData && Array.isArray(existingData.customColumns) ? [...existingData.customColumns] : [];
+  renderMarketHeader();
+
   const tbody = document.getElementById("marketBody");
   tbody.innerHTML = "";
-
   if(existingData && Array.isArray(existingData.rows) && existingData.rows.length){
     existingData.rows.forEach(r => addMarketRow(r));
   } else {
@@ -369,133 +488,384 @@ function newMarket(existingData = null){
   showView("market");
 }
 
+function renderMarketHeader(){
+  const thead = document.getElementById("marketHead");
+  const extraHeaders = customColumns.map((col, idx) =>
+    `<th><input type="text" value="${escapeAttr(col)}" oninput="customColumns[${idx}]=this.value" style="width:105px;padding:4px 6px;font-weight:800" /></th>`
+  ).join("");
+
+  thead.innerHTML = `
+    <tr>
+      <th style="width:46px">#</th>
+      <th style="min-width:145px">পণ্যের নাম</th>
+      <th style="width:185px">পরিমাণ ও একক</th>
+      <th style="width:235px">দর (টাকা, পরিমাণ ও একক)</th>
+      ${extraHeaders}
+      <th style="width:112px">মোট টাকা (৳)</th>
+      <th class="no-print" style="width:46px">মুছুন</th>
+    </tr>
+  `;
+}
+
+function addCustomColumn(){
+  const name = prompt("নতুন কলামের নাম লিখুন (যেমন: মন্তব্য / বকেয়া / ছাড়):");
+  if(!name || !name.trim()) return;
+  customColumns.push(name.trim());
+  const existingRows = collectMarketRows();
+  renderMarketHeader();
+  const tbody = document.getElementById("marketBody");
+  tbody.innerHTML = "";
+  existingRows.forEach(r => addMarketRow(r));
+  if(!existingRows.length) addMarketRow();
+}
+
+function removeCustomColumn(){
+  if(!customColumns.length){ alert("কোনো অতিরিক্ত কলাম নেই।"); return; }
+  customColumns.pop();
+  const existingRows = collectMarketRows();
+  renderMarketHeader();
+  const tbody = document.getElementById("marketBody");
+  tbody.innerHTML = "";
+  existingRows.forEach(r => addMarketRow(r));
+}
+
 function addMarketRow(data = {}){
   const tbody = document.getElementById("marketBody");
   const tr = document.createElement("tr");
   const rowNum = tbody.children.length + 1;
 
   const qty = data.qty ?? "";
-  const unit = data.unit ?? "কেজি";
+  const qtyUnit = data.qtyUnit ?? "কেজি";
   const rate = data.rate ?? "";
+  const rateSpanQty = data.rateSpanQty ?? 1;
+  // পুরনো ডেটা থাকলে "প্রতি " ছেঁটে নেওয়া হচ্ছে
+  const rateBase = (data.rateBase ?? "কেজি").replace(/^প্রতি\s+/, "");
   const total = data.total ?? "";
+  const extras = Array.isArray(data.extras) ? data.extras : [];
+
+  const qtyOptions = QTY_UNITS.map(u => `<option value="${u}" ${qtyUnit===u?"selected":""}>${u}</option>`).join("");
+  const rateBaseOptions = RATE_UNITS.map(u => `<option value="${u}" ${rateBase===u?"selected":""}>${u}</option>`).join("");
+  const extraCells = customColumns.map((_, idx) =>
+    `<td><input type="text" class="extra-col-input" value="${escapeAttr(extras[idx] || "")}" /></td>`
+  ).join("");
 
   tr.innerHTML = `
     <td class="row-num">${rowNum}</td>
-    <td><input type="text" class="itembox" placeholder="যেমন: চাল / ধান / লাকড়ি" value="${escapeAttr(data.item || "")}" /></td>
-    <td><input type="number" step="any" min="0" class="qtybox" placeholder="0" value="${escapeAttr(qty)}" oninput="onQtyOrRateChange(this)" /></td>
+    <td><input type="text" class="item-input" placeholder="পণ্যের নাম" value="${escapeAttr(data.item || "")}" /></td>
     <td>
-      <select class="unitbox" onchange="onQtyOrRateChange(this)">
-        <option value="কেজি" ${unit==="কেজি"?"selected":""}>কেজি</option>
-        <option value="মন" ${unit==="মন"?"selected":""}>মন</option>
-        <option value="পিস" ${unit==="পিস"?"selected":""}>পিস</option>
-        <option value="হালি" ${unit==="হালি"?"selected":""}>হালি</option>
-        <option value="লিটার" ${unit==="লিটার"?"selected":""}>লিটার</option>
-        <option value="প্যাকেট" ${unit==="প্যাকেট"?"selected":""}>প্যাকেট</option>
-        <option value="বস্তা" ${unit==="বস্তা"?"selected":""}>বস্তা</option>
-      </select>
+      <div class="cell-inline">
+        <input type="number" step="any" min="0" class="num-sm qtybox" placeholder="পরিমাণ" value="${escapeAttr(qty)}" oninput="recalcRow(this, 'qty')" />
+        <select class="qtyunit" onchange="onQtyUnitChange(this)">${qtyOptions}</select>
+      </div>
     </td>
-    <td><input type="number" step="any" min="0" class="ratebox" placeholder="0" value="${escapeAttr(rate)}" oninput="onQtyOrRateChange(this)" /></td>
-    <td><input type="number" step="any" min="0" class="total-input" placeholder="0.00" value="${escapeAttr(total)}" oninput="onTotalChange(this)" /></td>
-    <td class="no-print"><button type="button" class="btn-danger btn-sm" onclick="removeMarketRow(this)" title="মুছুন">✕</button></td>
+    <td>
+      <div class="cell-inline">
+        <input type="number" step="any" min="0" class="num-sm ratebox" placeholder="দর ৳" value="${escapeAttr(rate)}" oninput="recalcRow(this, 'rate')" />
+        <input type="number" step="any" min="0.01" class="num-sm ratespan" title="কত এককের দাম" value="${escapeAttr(rateSpanQty)}" oninput="recalcRow(this, 'rateSpan')" />
+        <select class="ratebase" onchange="onRateUnitChange(this)">${rateBaseOptions}</select>
+      </div>
+    </td>
+    ${extraCells}
+    <td><input type="number" step="any" min="0" class="total-input" placeholder="0.00" value="${escapeAttr(total)}" oninput="recalcRow(this, 'total')" /></td>
+    <td class="no-print"><button type="button" class="btn-danger btn-sm" onclick="removeMarketRow(this)">✕</button></td>
   `;
   tbody.appendChild(tr);
   renumberRows();
 }
 
+function removeLastRow(){
+  const rows = document.querySelectorAll("#marketBody tr");
+  if(rows.length <= 1){ alert("অন্তত ১টি সারি থাকতে হবে।"); return; }
+  rows[rows.length - 1].remove();
+  renumberRows();
+  updateGrandTotal();
+}
+
+function onQtyUnitChange(sel){
+  const tr = sel.closest("tr");
+  const qtyInput = tr.querySelector(".qtybox");
+  const val = sel.value;
+  if(val === "১০০ গ্রাম") qtyInput.value = 100;
+  else if(val === "২৫০ গ্রাম") qtyInput.value = 250;
+  else if(val === "৫০০ গ্রাম") qtyInput.value = 500;
+  recalcRow(sel, "qtyUnit");
+}
+
+function onRateUnitChange(sel){
+  const tr = sel.closest("tr");
+  const spanInput = tr.querySelector(".ratespan");
+  const val = sel.value;
+  if(val === "১০০ গ্রাম" || val === "২৫০ গ্রাম" || val === "৫০০ গ্রাম"){
+    spanInput.value = 1;
+  }
+  recalcRow(sel, "rateBase");
+}
+
+function getEffectiveMultiplier(qty, qtyUnit, rateSpanQty, rateBase){
+  if(!isFinite(qty) || qty <= 0) return null;
+  if(rateBase === "লট") return 1;
+
+  const span = (isFinite(rateSpanQty) && rateSpanQty > 0) ? rateSpanQty : 1;
+
+  if(WEIGHT_IN_GRAM[qtyUnit] && WEIGHT_IN_GRAM[rateBase]){
+    const totalGrams = qty * WEIGHT_IN_GRAM[qtyUnit];
+    const unitGrams = span * WEIGHT_IN_GRAM[rateBase];
+    return totalGrams / unitGrams;
+  }
+  return qty / span;
+}
+
+function recalcRow(el, source){
+  const tr = el.closest("tr");
+  const qty = parseFloat(tr.querySelector(".qtybox").value);
+  const qtyUnit = tr.querySelector(".qtyunit").value;
+  const rateEl = tr.querySelector(".ratebox");
+  const rateSpanQty = parseFloat(tr.querySelector(".ratespan").value);
+  const rateBase = tr.querySelector(".ratebase").value;
+  const totalEl = tr.querySelector(".total-input");
+
+  const rate = parseFloat(rateEl.value);
+  const total = parseFloat(totalEl.value);
+  const mult = getEffectiveMultiplier(qty, qtyUnit, rateSpanQty, rateBase);
+
+  if(source !== "total"){
+    if(mult !== null && isFinite(rate)){
+      const calcTotal = mult * rate;
+      totalEl.value = Number.isInteger(calcTotal) ? calcTotal : calcTotal.toFixed(2);
+    } else if(tr.querySelector(".qtybox").value === "" && rateEl.value === ""){
+      totalEl.value = "";
+    }
+  } else {
+    if(mult !== null && mult > 0 && isFinite(total)){
+      const calcRate = total / mult;
+      rateEl.value = Number.isInteger(calcRate) ? calcRate : calcRate.toFixed(2);
+    }
+  }
+  updateGrandTotal();
+}
+
 function removeMarketRow(btn){
-  const tr = btn.closest("tr");
-  tr.remove();
+  btn.closest("tr").remove();
   renumberRows();
   updateGrandTotal();
 }
 
 function renumberRows(){
-  const rows = document.querySelectorAll("#marketBody tr");
-  rows.forEach((tr, idx)=>{
-    tr.querySelector(".row-num").textContent = idx + 1;
+  document.querySelectorAll("#marketBody tr").forEach((tr, i)=>{
+    tr.querySelector(".row-num").textContent = i + 1;
   });
-}
-
-function onQtyOrRateChange(el){
-  const tr = el.closest("tr");
-  const qtyVal = parseFloat(tr.querySelector(".qtybox").value);
-  const rateVal = parseFloat(tr.querySelector(".ratebox").value);
-  const totalInput = tr.querySelector(".total-input");
-
-  if(!isNaN(qtyVal) && !isNaN(rateVal)){
-    totalInput.value = (qtyVal * rateVal).toFixed(2).replace(/\.00$/, "");
-  } else if(tr.querySelector(".qtybox").value === "" && tr.querySelector(".ratebox").value === ""){
-    totalInput.value = "";
-  }
-  updateGrandTotal();
-}
-
-function onTotalChange(el){
-  const tr = el.closest("tr");
-  const qtyVal = parseFloat(tr.querySelector(".qtybox").value);
-  const totalVal = parseFloat(tr.querySelector(".total-input").value);
-  const rateInput = tr.querySelector(".ratebox");
-
-  if(!isNaN(totalVal) && !isNaN(qtyVal) && qtyVal > 0){
-    rateInput.value = (totalVal / qtyVal).toFixed(2).replace(/\.00$/, "");
-  }
-  updateGrandTotal();
 }
 
 function updateGrandTotal(){
   let sum = 0;
   document.querySelectorAll("#marketBody .total-input").forEach(inp=>{
-    const val = parseFloat(inp.value);
-    if(!isNaN(val)) sum += val;
+    const v = parseFloat(inp.value);
+    if(!isNaN(v)) sum += v;
   });
   document.getElementById("grandTotal").textContent = sum.toFixed(2);
 }
 
-function saveMarket(){
-  const title = document.getElementById("marketTitle").value.trim() || "নামহীন বাজারের হিসাব";
+function collectMarketRows(){
   const rows = [];
   document.querySelectorAll("#marketBody tr").forEach(tr=>{
-    const item = tr.querySelector(".itembox").value.trim();
+    const item = tr.querySelector(".item-input").value.trim();
     const qty = tr.querySelector(".qtybox").value;
-    const unit = tr.querySelector(".unitbox").value;
+    const qtyUnit = tr.querySelector(".qtyunit").value;
     const rate = tr.querySelector(".ratebox").value;
+    const rateSpanQty = tr.querySelector(".ratespan").value;
+    const rateBase = tr.querySelector(".ratebase").value;
     const total = tr.querySelector(".total-input").value;
-    if(item || qty || rate || total){
-      rows.push({item, qty, unit, rate, total});
+    const extras = Array.from(tr.querySelectorAll(".extra-col-input")).map(e => e.value);
+    if(item || qty || rate || total || extras.some(x => x.trim())){
+      rows.push({item, qty, qtyUnit, rate, rateSpanQty, rateBase, total, extras});
     }
   });
+  return rows;
+}
 
+function saveMarket(){
+  const title = document.getElementById("marketTitle").value.trim() || "নামহীন বাজারের হিসাব";
+  const rows = collectMarketRows();
   const list = getStorage(MARKET_KEY);
   const now = new Date().toLocaleString("bn-BD");
   const grandTotal = document.getElementById("grandTotal").textContent;
 
   if(currentMarketId){
     const idx = list.findIndex(x => x.id === currentMarketId);
-    if(idx > -1){
-      list[idx] = {...list[idx], title, rows, grandTotal, updatedAt: now};
-    }
+    if(idx > -1) list[idx] = {...list[idx], title, rows, customColumns, grandTotal, updatedAt: now};
   } else {
     currentMarketId = "m_" + Date.now();
-    list.unshift({id: currentMarketId, title, rows, grandTotal, createdAt: now, updatedAt: now});
+    list.unshift({id: currentMarketId, title, rows, customColumns, grandTotal, createdAt: now, updatedAt: now});
   }
-
   setStorage(MARKET_KEY, list);
   alert("বাজারের হিসাব সেভ হয়েছে!");
 }
 
-// ---------- NOTE LOGIC ----------
+// ---------- CUSTOM NOTE MARGINS & HIGHLIGHT ----------
+function addCustomMargin(){
+  const dir = document.getElementById("marginDir").value;
+  const pos = parseFloat(document.getElementById("marginPos").value);
+  if(isNaN(pos) || pos < 2 || pos > 98){
+    alert("২ থেকে ৯৮ এর মধ্যে একটি শতাংশ মান দিন।");
+    return;
+  }
+  customMargins.push({ dir, pos });
+  renderCustomMargins();
+}
+
+function undoCustomMargin(){
+  if(!customMargins.length) return;
+  customMargins.pop();
+  renderCustomMargins();
+}
+
+function clearCustomMargins(){
+  customMargins = [];
+  renderCustomMargins();
+}
+
+function renderCustomMargins(){
+  const layer = document.getElementById("customMarginsLayer");
+  layer.innerHTML = "";
+  customMargins.forEach(m => {
+    const line = document.createElement("div");
+    if(m.dir === "h"){
+      line.className = "h-margin-line";
+      line.style.top = m.pos + "%";
+    } else {
+      line.className = "v-margin-line";
+      line.style.left = m.pos + "%";
+    }
+    layer.appendChild(line);
+  });
+}
+
+function setTextColor(color){
+  document.getElementById("noteEditor").focus();
+  document.execCommand("foreColor", false, color);
+}
+
+function toggleHighlightMode(){
+  highlightActive = !highlightActive;
+  const btn = document.getElementById("hlToggleBtn");
+  btn.textContent = highlightActive ? "🖍️ হাইলাইট: চালু" : "🖍️ হাইলাইট: বন্ধ";
+  btn.classList.toggle("btn-active", highlightActive);
+
+  const editor = document.getElementById("noteEditor");
+  editor.focus();
+  const sel = window.getSelection();
+
+  if(highlightActive){
+    if(sel && sel.rangeCount > 0 && !sel.isCollapsed){
+      wrapSelectionWithMark(sel.getRangeAt(0));
+    } else {
+      startNewHighlightMarkAtCaret();
+    }
+  } else {
+    exitHighlightMark();
+  }
+}
+
+function wrapSelectionWithMark(range){
+  const mark = document.createElement("mark");
+  mark.className = "hl";
+  try{
+    range.surroundContents(mark);
+    activeMarkEl = mark;
+  } catch(e){
+    document.execCommand("hiliteColor", false, "#fef08a");
+  }
+}
+
+function startNewHighlightMarkAtCaret(){
+  const sel = window.getSelection();
+  if(!sel || sel.rangeCount === 0) return;
+  const range = sel.getRangeAt(0);
+  const mark = document.createElement("mark");
+  mark.className = "hl";
+  mark.textContent = "\u200B";
+  range.insertNode(mark);
+
+  const newRange = document.createRange();
+  newRange.setStart(mark.firstChild, 1);
+  newRange.collapse(true);
+  sel.removeAllRanges();
+  sel.addRange(newRange);
+  activeMarkEl = mark;
+}
+
+function exitHighlightMark(){
+  const sel = window.getSelection();
+  if(!sel || sel.rangeCount === 0) return;
+  const range = sel.getRangeAt(0);
+  let node = range.startContainer;
+  let mark = node.nodeType === 3 ? node.parentElement.closest("mark.hl") : node.closest && node.closest("mark.hl");
+  if(!mark && activeMarkEl && activeMarkEl.isConnected) mark = activeMarkEl;
+
+  if(mark && mark.parentNode){
+    if(!mark.textContent.replace(/\u200B/g, "").trim()){
+      mark.remove();
+    } else {
+      mark.textContent = mark.textContent.replace(/\u200B/g, "");
+    }
+    const afterSpan = document.createElement("span");
+    afterSpan.textContent = "\u200B";
+    mark.insertAdjacentElement("afterend", afterSpan);
+
+    const newRange = document.createRange();
+    newRange.setStart(afterSpan.firstChild, 1);
+    newRange.collapse(true);
+    sel.removeAllRanges();
+    sel.addRange(newRange);
+  }
+  activeMarkEl = null;
+}
+
+function handleNoteInput(){
+  if(!highlightActive) return;
+  const sel = window.getSelection();
+  if(!sel || sel.rangeCount === 0) return;
+  const container = sel.getRangeAt(0).startContainer;
+  const parentMark = container.nodeType === 3 ? container.parentElement.closest("mark.hl") : null;
+  if(!parentMark) startNewHighlightMarkAtCaret();
+  else activeMarkEl = parentMark;
+}
+
+function handleNoteClick(){
+  if(!highlightActive) return;
+  const sel = window.getSelection();
+  if(!sel || sel.rangeCount === 0) return;
+  const container = sel.getRangeAt(0).startContainer;
+  const parentMark = container.nodeType === 3 ? container.parentElement.closest("mark.hl") : null;
+  if(parentMark) activeMarkEl = parentMark;
+  else if(sel.isCollapsed) startNewHighlightMarkAtCaret();
+}
+
+function clearHighlightOnSelection(){
+  const editor = document.getElementById("noteEditor");
+  editor.focus();
+  const sel = window.getSelection();
+  if(!sel || sel.rangeCount === 0) return;
+  const range = sel.getRangeAt(0);
+  const mark = range.startContainer.nodeType === 3
+    ? range.startContainer.parentElement.closest("mark.hl")
+    : range.startContainer.closest && range.startContainer.closest("mark.hl");
+  if(mark){
+    mark.replaceWith(document.createTextNode(mark.textContent.replace(/\u200B/g, "")));
+  } else {
+    document.execCommand("hiliteColor", false, "transparent");
+  }
+}
+
 function newNote(existingData = null){
   currentNoteId = existingData ? existingData.id : null;
   document.getElementById("noteTitle").value = existingData ? existingData.title : "";
   document.getElementById("noteEditor").innerHTML = existingData ? existingData.content : "";
+  customMargins = existingData && Array.isArray(existingData.margins) ? [...existingData.margins] : [{ dir: "v", pos: 14 }];
+  renderCustomMargins();
   currentNoteImages = existingData && Array.isArray(existingData.images) ? [...existingData.images] : [];
   renderNoteAttachments();
   showView("note");
-}
-
-function formatText(cmd, val = null){
-  document.getElementById("noteEditor").focus();
-  document.execCommand(cmd, false, val);
 }
 
 function handleNoteImages(event){
@@ -517,26 +887,24 @@ function renderNoteAttachments(){
   currentNoteImages.forEach((src, i)=>{
     const div = document.createElement("div");
     div.className = "attach-item";
-    div.innerHTML = `
-      <img src="${src}" alt="Attachment" />
-      <button type="button" class="attach-del" onclick="removeNoteImage(${i})">✕</button>
-    `;
+    div.innerHTML = `<img src="${src}" alt="Attachment" /><button type="button" class="attach-del" onclick="removeNoteImage(${i})">✕</button>`;
     box.appendChild(div);
   });
 }
 
-function removeNoteImage(index){
-  currentNoteImages.splice(index, 1);
+function removeNoteImage(i){
+  currentNoteImages.splice(i, 1);
   renderNoteAttachments();
 }
 
 function saveNote(){
   const title = document.getElementById("noteTitle").value.trim() || "নামহীন নোট";
-  const content = document.getElementById("noteEditor").innerHTML.trim();
-  const plainText = document.getElementById("noteEditor").innerText.trim();
+  const editor = document.getElementById("noteEditor");
+  const cleanedHtml = editor.innerHTML.replace(/\u200B/g, "").trim();
+  const plainText = editor.innerText.replace(/\u200B/g, "").trim();
 
-  if(!content && currentNoteImages.length === 0){
-    alert("দয়া করে নোটের কিছু লেখা বা ছবি যুক্ত করুন।");
+  if(!plainText && currentNoteImages.length === 0){
+    alert("নোটের কিছু লেখা বা ছবি যুক্ত করুন।");
     return;
   }
 
@@ -545,19 +913,16 @@ function saveNote(){
 
   if(currentNoteId){
     const idx = list.findIndex(x => x.id === currentNoteId);
-    if(idx > -1){
-      list[idx] = {...list[idx], title, content, plainText, images: currentNoteImages, updatedAt: now};
-    }
+    if(idx > -1) list[idx] = {...list[idx], title, content: cleanedHtml, plainText, margins: customMargins, images: currentNoteImages, updatedAt: now};
   } else {
     currentNoteId = "n_" + Date.now();
-    list.unshift({id: currentNoteId, title, content, plainText, images: currentNoteImages, createdAt: now, updatedAt: now});
+    list.unshift({id: currentNoteId, title, content: cleanedHtml, plainText, margins: customMargins, images: currentNoteImages, createdAt: now, updatedAt: now});
   }
-
   setStorage(NOTE_KEY, list);
   alert("নোট সেভ হয়েছে!");
 }
 
-// ---------- SAVED FILES LOGIC ----------
+// ---------- SAVED & AGE (WITH BIRTH WEEKDAY) ----------
 function renderSavedList(){
   const filter = document.getElementById("savedFilter").value;
   const query = document.getElementById("savedSearch").value.trim().toLowerCase();
@@ -578,7 +943,7 @@ function renderSavedList(){
     );
   }
 
-  if(combined.length === 0){
+  if(!combined.length){
     container.innerHTML = `<p style="color:var(--muted)">কোনো সেভ করা ফাইল পাওয়া যায়নি।</p>`;
     return;
   }
@@ -587,19 +952,13 @@ function renderSavedList(){
     const div = document.createElement("div");
     div.className = "saved-card";
     const isMarket = item._type === "market";
-
     div.innerHTML = `
       <div>
-        <span class="badge ${isMarket ? "badge-market" : "badge-note"}">
-          ${isMarket ? "🛒 বাজারের হিসাব" : "📝 নোট"}
-        </span>
+        <span class="badge ${isMarket ? "badge-market" : "badge-note"}">${isMarket ? "🛒 বাজারের হিসাব" : "📝 নোট"}</span>
         <div class="saved-title">${escapeHtml(item.title)}</div>
-        <div class="saved-meta">
-          ${isMarket ? `সর্বমোট: <b>${escapeHtml(item.grandTotal || "0.00")} ৳</b> • ` : ""}
-          আপডেট: ${escapeHtml(item.updatedAt || item.createdAt || "")}
-        </div>
+        <div class="saved-meta">${isMarket ? `সর্বমোট: <b>${escapeHtml(item.grandTotal || "0.00")} ৳</b> • ` : ""}${escapeHtml(item.updatedAt || item.createdAt || "")}</div>
       </div>
-      <div style="display:flex;gap:8px;margin-top:6px">
+      <div style="display:flex;gap:8px">
         <button class="btn-primary btn-sm" onclick="openSavedItem('${item._type}','${item.id}')">খুলুন</button>
         <button class="btn-danger btn-sm" onclick="deleteSavedItem('${item._type}','${item.id}')">মুছুন</button>
       </div>
@@ -620,30 +979,19 @@ function openSavedItem(type, id){
 
 function deleteSavedItem(type, id){
   if(!confirm("আপনি কি এই ফাইলটি মুছে ফেলতে চান?")) return;
-  if(type === "market"){
-    const list = getStorage(MARKET_KEY).filter(x => x.id !== id);
-    setStorage(MARKET_KEY, list);
-  } else {
-    const list = getStorage(NOTE_KEY).filter(x => x.id !== id);
-    setStorage(NOTE_KEY, list);
-  }
+  if(type === "market") setStorage(MARKET_KEY, getStorage(MARKET_KEY).filter(x => x.id !== id));
+  else setStorage(NOTE_KEY, getStorage(NOTE_KEY).filter(x => x.id !== id));
   renderSavedList();
 }
 
-// ---------- AGE CALCULATOR ----------
 function calculateAge(){
   const bVal = document.getElementById("birthDate").value;
   const tVal = document.getElementById("targetDate").value;
   const resBox = document.getElementById("ageResult");
-
-  if(!bVal || !tVal){
-    alert("জন্ম তারিখ ও হিসাবের তারিখ নির্বাচন করুন।");
-    return;
-  }
+  if(!bVal || !tVal){ alert("জন্ম তারিখ ও হিসাবের তারিখ নির্বাচন করুন।"); return; }
 
   const birth = new Date(bVal + "T00:00:00");
   const target = new Date(tVal + "T00:00:00");
-
   if(target < birth){
     resBox.classList.remove("hidden");
     resBox.textContent = "হিসাবের তারিখ জন্ম তারিখের চেয়ে ছোট হতে পারবে না।";
@@ -655,8 +1003,7 @@ function calculateAge(){
   let days = target.getDate() - birth.getDate();
 
   if(days < 0){
-    const prevMonthLastDay = new Date(target.getFullYear(), target.getMonth(), 0).getDate();
-    days += prevMonthLastDay;
+    days += new Date(target.getFullYear(), target.getMonth(), 0).getDate();
     months -= 1;
   }
   if(months < 0){
@@ -664,34 +1011,22 @@ function calculateAge(){
     years -= 1;
   }
 
-  const diffTime = Math.abs(target - birth);
-  const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+  const totalDays = Math.floor(Math.abs(target - birth) / 86400000);
+  const birthWeekday = WEEKDAYS_BN[birth.getDay()];
 
   resBox.classList.remove("hidden");
   resBox.innerHTML = `
     বয়স: ${years} বছর, ${months} মাস, ${days} দিন
-    <div style="font-size:13.5px;font-weight:600;color:#1d4ed8;margin-top:6px">
-      মোট দিন: ${totalDays} দিন
+    <div style="font-size:14px;font-weight:700;color:#0f172a;margin-top:6px">
+      জন্মবার: ${birthWeekday} • মোট দিন: ${totalDays} দিন
     </div>
   `;
 }
 
-// ---------- HELPERS ----------
-function getStorage(key){
-  try { return JSON.parse(localStorage.getItem(key)) || []; }
-  catch { return []; }
-}
-function setStorage(key, val){
-  localStorage.setItem(key, JSON.stringify(val));
-}
-function escapeHtml(str){
-  return String(str || "").replace(/[&<>"']/g, m => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[m]));
-}
-function escapeAttr(str){
-  return escapeHtml(str);
-}
+function getStorage(k){ try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } }
+function setStorage(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
+function escapeHtml(s){ return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+function escapeAttr(s){ return escapeHtml(s); }
 
 initWatermark();
 </script>
