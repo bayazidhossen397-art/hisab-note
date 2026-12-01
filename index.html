@@ -10,7 +10,8 @@
     --card:#ffffff;
     --text:#0f172a;
     --muted:#475569;
-    --border:#cbd5e1;
+    --border:#94a3b8;
+    --grid:#cbd5e1;
     --primary:#2563eb;
     --primary-2:#1d4ed8;
     --success:#16a34a;
@@ -32,8 +33,8 @@
   .app{max-width:1120px;margin:0 auto;padding:12px 12px 52px}
   header{
     display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
-    padding:12px 14px;box-shadow:var(--shadow);position:sticky;top:8px;z-index:20;
+    background:var(--card);border:1px solid var(--grid);border-radius:var(--radius);
+    padding:12px 14px;box-shadow:var(--shadow);position:sticky;top:8px;z-index:30;
   }
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;cursor:pointer}
   .brand-badge{
@@ -53,13 +54,13 @@
   .btn-success{background:var(--success);color:#fff}
   .btn-danger{background:var(--danger);color:#fff}
   .btn-purple{background:var(--purple);color:#fff}
-  .btn-ghost{background:#f1f5f9;color:var(--text);border-color:var(--border)}
+  .btn-ghost{background:#f1f5f9;color:var(--text);border-color:var(--grid)}
   .btn-ghost:hover{background:#e2e8f0}
   .btn-sm{padding:6px 10px;font-size:12.5px;border-radius:8px}
   .btn-active{outline:2px solid var(--primary);background:#dbeafe !important;color:#1e3a8a !important}
 
   .card{
-    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    background:var(--card);border:1px solid var(--grid);border-radius:var(--radius);
     padding:14px;box-shadow:var(--shadow);margin-top:12px;
   }
 
@@ -75,7 +76,7 @@
   .home-sub{text-align:center;margin:0 0 20px;color:var(--muted);font-size:14px}
   .menu-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:12px}
   .menu-btn{
-    padding:16px 14px;border-radius:14px;background:#f8fafc;border:1px solid var(--border);
+    padding:16px 14px;border-radius:14px;background:#f8fafc;border:1px solid var(--grid);
     display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;color:var(--text);
   }
   .menu-btn:hover{border-color:var(--primary);background:#eff6ff;transform:translateY(-2px)}
@@ -86,114 +87,161 @@
   .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
   .toolbar-left, .toolbar-right{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
   input[type="text"], input[type="number"], input[type="date"], select{
-    padding:7px 9px;border:1px solid var(--border);border-radius:8px;
+    padding:7px 9px;border:1px solid var(--grid);border-radius:8px;
     font-size:13.5px;font-family:inherit;background:#fff;color:var(--text);
   }
   input:focus, select:focus{outline:none;border-color:var(--primary)}
   .title-input{width:100%;max-width:380px;font-size:16px !important;font-weight:800 !important}
 
-  /* Market Ledger */
+  /* Connected Ledger Grid */
   .ledger-sheet{
     position:relative;
-    background-color:#fffdf7;
-    background-image:repeating-linear-gradient(
-      to bottom,
-      transparent 0px,
-      transparent 39px,
-      var(--rule-line) 39px,
-      var(--rule-line) 40px
-    );
-    border:1px solid #cbd5e1;
-    border-radius:10px;
+    background:#ffffff;
+    border:1.5px solid var(--border);
+    border-radius:8px;
     overflow-x:auto;
-  }
-  .ledger-sheet.with-margin::before{
-    content:"";
-    position:absolute;
-    top:0;bottom:0;
-    left:46px;
-    width:2px;
-    background:var(--margin-line);
-    z-index:3;
-    pointer-events:none;
   }
   .ledger-table{
     width:100%;
     border-collapse:collapse;
     min-width:860px;
-    background:transparent;
-    position:relative;
-    z-index:2;
+    background:#ffffff;
   }
   .ledger-table th{
-    background:#f1f5f9;color:#334155;font-size:12.5px;font-weight:800;
-    padding:8px 6px;border-bottom:2px solid #94a3b8;border-right:1px solid #cbd5e1;text-align:left;
+    background:#f1f5f9;color:#0f172a;font-size:13px;font-weight:800;
+    padding:9px 8px;border:1px solid var(--border);text-align:left;
   }
   .ledger-table td{
-    height:40px;padding:2px 5px;border-bottom:1px solid var(--rule-line);
-    border-right:1px solid #e2e8f0;vertical-align:middle;background:transparent;
+    height:42px;padding:0;border:1px solid var(--grid);
+    vertical-align:middle;background:#ffffff;transition:opacity .18s ease;
   }
-  .ledger-table td:last-child, .ledger-table th:last-child{border-right:none}
-  .row-num{width:46px;text-align:center !important;font-weight:800;color:#64748b;font-size:13px}
-  .cell-inline{display:flex;align-items:center;gap:4px}
-  .cell-inline input.num-sm{width:68px;padding:5px 6px;background:rgba(255,255,255,0.88)}
-  .cell-inline select{padding:5px 4px;font-size:12px;background:rgba(255,255,255,0.94);max-width:108px}
-  .item-input, .extra-col-input{width:100%;padding:5px 7px;background:rgba(255,255,255,0.88)}
-  .total-input{width:106px;padding:5px 7px;font-weight:800;color:#15803d;background:rgba(240,253,244,0.92) !important}
+  .row-num{width:48px;text-align:center !important;font-weight:800;color:#475569;font-size:13px;background:#f8fafc !important}
+
+  .item-cell-wrap{
+    display:flex;align-items:center;height:100%;width:100%;
+  }
+  .bought-check{
+    width:17px;height:17px;margin:0 6px 0 8px;cursor:pointer;flex-shrink:0;
+    accent-color:var(--success);
+  }
+  .item-input, .extra-col-input{
+    width:100%;height:100%;border:none;border-radius:0;
+    padding:6px 8px 6px 2px;background:transparent;font-weight:600;
+  }
+  .extra-col-input{padding-left:8px}
+
+  /* কেনা হয়ে গেলে পুরো লাইনের লেখা ও ঘর আফসা হয়ে যাবে */
+  tr.bought-row td{
+    opacity:0.42;
+    background:#f8fafc;
+  }
+  tr.bought-row .item-input{
+    text-decoration:line-through;
+    color:#64748b;
+  }
+
+  .cell-inline{display:flex;align-items:center;height:100%;width:100%}
+  .cell-inline input.num-sm{
+    width:68px;height:100%;border:none;border-right:1px solid var(--grid);
+    border-radius:0;padding:6px;background:transparent;text-align:center;font-weight:600;
+  }
+  .cell-inline select{
+    flex:1;height:100%;border:none;border-radius:0;padding:4px 4px;
+    background:transparent;font-size:12.5px;font-weight:700;min-width:82px;
+  }
+  .total-input{
+    width:100%;height:100%;border:none;border-radius:0;
+    padding:6px 8px;font-weight:800;color:#15803d;background:#f8fafc;text-align:right;
+  }
+  .cell-inline input:focus, .cell-inline select:focus, .item-input:focus, .extra-col-input:focus, .total-input:focus{
+    background:#eff6ff;outline:2px solid var(--primary);outline-offset:-2px;
+  }
 
   .summary-box{
     display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
-    margin-top:12px;padding:12px 14px;border-radius:12px;background:#f8fafc;border:1px solid var(--border);
+    margin-top:12px;padding:12px 14px;border-radius:12px;background:#f8fafc;border:1px solid var(--grid);
   }
   .grand-total{font-size:19px;font-weight:900;color:var(--primary-2)}
 
-  /* Note Editor with Custom Drawn Margins */
+  /* Note Sheet */
   .color-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
   .color-dot{
     width:24px;height:24px;border-radius:50%;border:2px solid #fff;
     box-shadow:0 0 0 1px #94a3b8;cursor:pointer;padding:0;
   }
-  .note-canvas-wrap{
+  .note-sheet-wrap{
     position:relative;
-    min-height:300px;
-    background-color:#fffdf7;
+    border:1.5px solid var(--border);
+    border-radius:8px;
+    background:#fffdf7;
+    overflow:hidden;
+    min-height:340px;
+  }
+  .note-grid-body{
+    display:flex;
+    position:relative;
+    min-height:340px;
+  }
+  .note-serial-col{
+    width:46px;
+    flex-shrink:0;
+    background:#f8fafc;
+    border-right:1px solid var(--border);
+    z-index:4;
+    user-select:none;
+  }
+  .note-serial-row{
+    height:34px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12.5px;
+    font-weight:800;
+    color:#64748b;
+    border-bottom:1px solid var(--rule-line);
+  }
+  .note-writing-area{
+    position:relative;
+    flex:1;
+    min-height:340px;
     background-image:repeating-linear-gradient(
       to bottom,
       transparent 0px,
-      transparent 31px,
-      var(--rule-line) 31px,
-      var(--rule-line) 32px
+      transparent 33px,
+      var(--rule-line) 33px,
+      var(--rule-line) 34px
     );
-    border:1px solid #cbd5e1;
-    border-radius:10px;
-    overflow:hidden;
   }
-  .custom-margins-layer{
+  .movable-margin-line{
     position:absolute;
-    inset:0;
-    pointer-events:none;
-    z-index:2;
-  }
-  .v-margin-line{
-    position:absolute;
-    top:0;bottom:0;
-    width:2px;
+    top:0;
+    bottom:0;
+    width:3px;
     background:var(--margin-line);
-    opacity:0.85;
+    z-index:5;
+    cursor:ew-resize;
+    touch-action:none;
   }
-  .h-margin-line{
+  .movable-margin-handle{
     position:absolute;
-    left:0;right:0;
-    height:2px;
+    top:6px;
+    left:50%;
+    transform:translateX(-50%);
     background:var(--margin-line);
-    opacity:0.85;
+    color:#fff;
+    font-size:10px;
+    font-weight:800;
+    padding:1px 5px;
+    border-radius:4px;
+    white-space:nowrap;
+    pointer-events:auto;
   }
   .note-paper{
     position:relative;
     z-index:3;
-    min-height:300px;
-    padding:12px 16px 20px 58px;
-    line-height:32px;
+    min-height:340px;
+    padding:0 14px 20px 12px;
+    line-height:34px;
     font-size:15.5px;
     outline:none;
     background:transparent;
@@ -206,17 +254,17 @@
   }
 
   .attach-preview{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-  .attach-item{position:relative;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#f8fafc}
+  .attach-item{position:relative;border:1px solid var(--grid);border-radius:10px;overflow:hidden;background:#f8fafc}
   .attach-item img{display:block;max-width:160px;max-height:130px;object-fit:cover}
   .attach-del{
     position:absolute;top:4px;right:4px;background:rgba(220,38,38,0.9);color:#fff;
     border-radius:999px;width:22px;height:22px;padding:0;justify-content:center;font-size:12px;
   }
 
-  /* Saved & Age */
+  /* Saved & Age Calculator */
   .saved-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));gap:12px}
   .saved-card{
-    border:1px solid var(--border);border-radius:12px;padding:12px;background:#f8fafc;
+    border:1px solid var(--grid);border-radius:12px;padding:12px;background:#f8fafc;
     display:flex;flex-direction:column;justify-content:space-between;gap:10px;
   }
   .saved-meta{font-size:12px;color:var(--muted)}
@@ -225,11 +273,16 @@
   .badge-market{background:#dbeafe;color:#1d4ed8}
   .badge-note{background:#ede9fe;color:#6d28d9}
 
-  .age-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:12px}
-  .age-result{
-    margin-top:14px;padding:14px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;
-    font-size:17px;font-weight:800;color:#1e3a8a;
+  .age-box{
+    border:1.5px solid var(--border);border-radius:12px;padding:14px;background:#f8fafc;margin-bottom:12px;
   }
+  .age-dmy-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:10px}
+  .age-result-card{
+    border:1.5px solid var(--border);border-radius:12px;padding:14px;background:#ffffff;margin-bottom:10px;
+    text-align:center;
+  }
+  .age-result-label{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px}
+  .age-result-val{font-size:19px;font-weight:900;color:#0f172a}
 
   .hidden{display:none !important}
 
@@ -261,17 +314,17 @@
     <div class="watermark-layer" id="watermarkBox"></div>
     <div class="home-content">
       <h1 class="home-title">হিসাব নোট</h1>
-      <p class="home-sub">কাস্টম মার্জিন, সারি-কলাম নিয়ন্ত্রণ, একক/লট দাম হিসাব, নোট ও বয়স ক্যালকুলেটর</p>
+      <p class="home-sub">সঠিক একক/লট বাজার হিসাব, চলমান মার্জিনসহ নোট ও মোট দিনসহ বয়স ক্যালকুলেটর</p>
       <div class="menu-grid">
         <button class="menu-btn" onclick="newMarket()">
           <span class="menu-icon">🛒</span>
           <span class="menu-label">বাজারের লিস্ট</span>
-          <span class="menu-desc">ইচ্ছামতো সারি ও কলাম, গ্রাম/কেজি/মন/টন একক ও লট দর</span>
+          <span class="menu-desc">কেনা পণ্যে টিক দিয়ে ঝাপসা করা, গ্রাম/কেজি/মন/টন হিসাব</span>
         </button>
         <button class="menu-btn" onclick="newNote()">
           <span class="menu-icon">📝</span>
           <span class="menu-label">নতুন নোট যোগ করুন</span>
-          <span class="menu-desc">নিজের ইচ্ছামতো মার্জিন টানুন ও হাইলাইট শুরু/বন্ধ করুন</span>
+          <span class="menu-desc">ক্রমিক নম্বর ও ডানে-বামে সরানো যায় এমন মার্জিন লাইন</span>
         </button>
         <button class="menu-btn" onclick="showView('saved')">
           <span class="menu-icon">📂</span>
@@ -281,7 +334,7 @@
         <button class="menu-btn" onclick="showView('age')">
           <span class="menu-icon">🎂</span>
           <span class="menu-label">বয়স ক্যালকুলেটর</span>
-          <span class="menu-desc">জন্ম তারিখ থেকে বছর, মাস, দিন ও জন্মবার বের করুন</span>
+          <span class="menu-desc">বয়স, জন্মবার ও মোট দিন হিসাব করুন</span>
         </button>
       </div>
     </div>
@@ -294,9 +347,8 @@
         <input type="text" id="marketTitle" class="title-input" placeholder="বাজার বা লটের শিরোনাম..." />
       </div>
       <div class="toolbar-right no-print">
-        <button id="marketMarginBtn" class="btn-ghost btn-sm btn-active" onclick="toggleMarketMargin()">📏 মার্জিন: চালু</button>
-        <button class="btn-primary btn-sm" onclick="addMarketRow()">➕ নতুন সারি</button>
-        <button class="btn-danger btn-sm" onclick="removeLastRow()">➖ শেষ সারি</button>
+        <button class="btn-primary btn-sm" onclick="addMarketRow()">+ নতুন সারি</button>
+        <button class="btn-danger btn-sm" onclick="removeLastRow()">- শেষ সারি</button>
         <button class="btn-ghost btn-sm" onclick="addCustomColumn()">◫ নতুন কলাম</button>
         <button class="btn-ghost btn-sm" onclick="removeCustomColumn()">✕ শেষ কলাম</button>
         <button class="btn-success btn-sm" onclick="saveMarket()">💾 সেভ</button>
@@ -304,7 +356,7 @@
       </div>
     </div>
 
-    <div id="marketSheet" class="ledger-sheet with-margin">
+    <div id="marketSheet" class="ledger-sheet">
       <table class="ledger-table">
         <thead id="marketHead"></thead>
         <tbody id="marketBody"></tbody>
@@ -313,7 +365,7 @@
 
     <div class="summary-box">
       <div style="font-size:12.5px;color:var(--muted)">
-        দরের ঘরে টাকা এবং কত কেজি/গ্রাম/মন/টন-এর দাম তা সিলেক্ট করুন (যেমন: ৫ কেজি ৫০০ টাকা হলে পরিমাণ ৫ ও একক কেজি দিন)। (১ কেজি = ১০০০ গ্রাম, ১ মন = ৪০ কেজি, ১ টন = ১০০০ কেজি)
+        পণ্যের নামের বাম পাশের টিক বক্সে চাপলে লাইনটি আফসা হয়ে যাবে; আবার টিক তুলে নিলে গাঢ় হবে। (১ কেজি = ১০০০ গ্রাম, ১ মন = ৪০ কেজি, ১ টন = ১০০০ কেজি)
       </div>
       <div class="grand-total">সর্বমোট: <span id="grandTotal">0.00</span> ৳</div>
     </div>
@@ -323,7 +375,7 @@
   <section id="view-note" class="card hidden">
     <div class="toolbar">
       <div class="toolbar-left" style="flex:1">
-        <input type="text" id="noteTitle" class="title-input" placeholder="নোটের শিরোনাম লিখুন..." />
+        <input type="text" id="noteTitle" class="title-input" placeholder="নোটের শিরোনাম..." />
       </div>
       <div class="toolbar-right no-print">
         <label class="btn-ghost btn-sm" style="cursor:pointer">
@@ -334,19 +386,15 @@
       </div>
     </div>
 
-    <!-- Custom Margin Controls -->
-    <div class="toolbar no-print" style="background:#f8fafc;padding:8px 10px;border-radius:10px;border:1px solid var(--border)">
+    <!-- Movable Margin Controls -->
+    <div class="toolbar no-print" style="background:#f8fafc;padding:8px 10px;border-radius:10px;border:1px solid var(--grid)">
       <div class="toolbar-left">
-        <span style="font-size:12.5px;font-weight:800;color:#334155">📏 মার্জিন টানুন:</span>
-        <select id="marginDir" style="width:auto">
-          <option value="v">উল্লম্ব (বাম-ডান)</option>
-          <option value="h">অনুভূমিক (উপর-নিচ)</option>
-        </select>
-        <input type="number" id="marginPos" min="5" max="95" value="15" style="width:74px" title="শতাংশ (%)" />
-        <span style="font-size:12.5px;font-weight:700">%</span>
-        <button type="button" class="btn-primary btn-sm" onclick="addCustomMargin()">+ মার্জিন যোগ</button>
-        <button type="button" class="btn-danger btn-sm" onclick="undoCustomMargin()">↩ শেষ মার্জিন বাদ</button>
-        <button type="button" class="btn-ghost btn-sm" onclick="clearCustomMargins()">সব মার্জিন মুছুন</button>
+        <span style="font-size:12.5px;font-weight:800;color:#334155">📏 মার্জিন দাগের অবস্থান:</span>
+        <button type="button" class="btn-ghost btn-sm" onclick="moveMarginBy(-12)">◀ বামে সরান</button>
+        <button type="button" class="btn-ghost btn-sm" onclick="moveMarginBy(12)">ডানে সরান ▶</button>
+        <button type="button" id="marginVisBtn" class="btn-ghost btn-sm btn-active" onclick="toggleMarginVisibility()">মার্জিন: চালু</button>
+        <button type="button" class="btn-ghost btn-sm" onclick="addNoteRow()">+ সারি</button>
+        <button type="button" class="btn-ghost btn-sm" onclick="removeNoteRow()">- সারি</button>
       </div>
     </div>
 
@@ -364,9 +412,16 @@
       <button type="button" class="btn-ghost btn-sm" onclick="document.execCommand('bold')"><b>B</b></button>
     </div>
 
-    <div id="noteCanvasWrap" class="note-canvas-wrap">
-      <div id="customMarginsLayer" class="custom-margins-layer"></div>
-      <div id="noteEditor" class="note-paper" contenteditable="true" oninput="handleNoteInput(event)" onclick="handleNoteClick(event)"></div>
+    <div class="note-sheet-wrap">
+      <div class="note-grid-body">
+        <div id="noteSerialCol" class="note-serial-col"></div>
+        <div id="noteWritingArea" class="note-writing-area">
+          <div id="movableMarginLine" class="movable-margin-line" title="ডানে-বামে টেনে সরান">
+            <div class="movable-margin-handle">↔ মার্জিন</div>
+          </div>
+          <div id="noteEditor" class="note-paper" contenteditable="true" oninput="handleNoteInput(event)" onclick="handleNoteClick(event)"></div>
+        </div>
+      </div>
     </div>
     <div id="noteAttachments" class="attach-preview"></div>
   </section>
@@ -387,29 +442,59 @@
     <div id="savedList" class="saved-grid"></div>
   </section>
 
-  <!-- AGE VIEW -->
+  <!-- AGE CALCULATOR VIEW -->
   <section id="view-age" class="card hidden">
     <h2 style="margin:0 0 12px;font-size:18px">🎂 বয়স ক্যালকুলেটর</h2>
-    <div class="age-grid">
-      <div>
-        <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">জন্ম তারিখ</label>
-        <input type="date" id="birthDate" style="width:100%" />
+
+    <div class="age-box">
+      <div style="font-size:14px;font-weight:800;margin-bottom:8px">জন্মতারিখ দিন</div>
+      <div class="age-dmy-grid">
+        <div>
+          <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:4px">জন্ম তারিখ</label>
+          <select id="birthDay" style="width:100%"></select>
+        </div>
+        <div>
+          <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:4px">জন্ম মাস</label>
+          <select id="birthMonth" style="width:100%"></select>
+        </div>
+        <div>
+          <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:4px">জন্ম সাল</label>
+          <select id="birthYear" style="width:100%"></select>
+        </div>
       </div>
-      <div>
-        <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">হিসাবের তারিখ (আজ বা যেকোনো দিন)</label>
+
+      <div style="margin-top:12px">
+        <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:4px">হিসাবের তারিখ</label>
         <input type="date" id="targetDate" style="width:100%" />
       </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn-primary" onclick="calculateAge()">হিসাব করুন</button>
+        <button class="btn-ghost" onclick="resetAgeInputs()">মুছে ফেলুন</button>
+      </div>
     </div>
-    <div style="margin-top:12px">
-      <button class="btn-primary" onclick="calculateAge()">হিসাব করুন</button>
+
+    <div class="age-box" style="margin-bottom:0">
+      <div style="font-size:14px;font-weight:800;margin-bottom:8px">ফলাফল</div>
+      <div class="age-result-card">
+        <div class="age-result-label">বর্তমান বয়স</div>
+        <div id="ageYearsMonthsDays" class="age-result-val">— বছর — মাস — দিন</div>
+      </div>
+      <div class="age-result-card">
+        <div class="age-result-label">জন্মের দিন (বার)</div>
+        <div id="ageBirthWeekday" class="age-result-val">—</div>
+      </div>
+      <div class="age-result-card" style="margin-bottom:0">
+        <div class="age-result-label">মোট দিন</div>
+        <div id="ageTotalDays" class="age-result-val">— দিন</div>
+      </div>
     </div>
-    <div id="ageResult" class="age-result hidden"></div>
   </section>
 </div>
 
 <script>
-const MARKET_KEY = "hisab_markets_v6";
-const NOTE_KEY = "hisab_notes_v6";
+const MARKET_KEY = "hisab_markets_v8";
+const NOTE_KEY = "hisab_notes_v8";
 
 const WATERMARK_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220">
@@ -419,6 +504,7 @@ const WATERMARK_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
 </svg>`);
 
 const WEEKDAYS_BN = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+const MONTHS_BN = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
 
 const WEIGHT_IN_GRAM = {
   "গ্রাম": 1,
@@ -436,15 +522,19 @@ const RATE_UNITS = ["কেজি", "গ্রাম", "১০০ গ্রা�
 let currentMarketId = null;
 let currentNoteId = null;
 let currentNoteImages = [];
-let marketMarginOn = true;
 let customColumns = [];
-let customMargins = [{ dir: "v", pos: 14 }];
+let noteRowCount = 12;
+let marginLeftPx = 56;
+let marginVisible = true;
 let highlightActive = false;
 let activeMarkEl = null;
 
-function initWatermark(){
+function initApp(){
   document.getElementById("watermarkBox").innerHTML = `<img src="${WATERMARK_SVG}" alt="Watermark" />`;
-  renderCustomMargins();
+  initAgeDropdowns();
+  renderNoteSerials();
+  applyMarginPosition();
+  initDraggableMargin();
 }
 
 function showView(name){
@@ -459,16 +549,7 @@ function showView(name){
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
-// ---------- MARKET TABLE: ROWS, COLUMNS & LOT/UNIT RATE ----------
-function toggleMarketMargin(){
-  marketMarginOn = !marketMarginOn;
-  const sheet = document.getElementById("marketSheet");
-  const btn = document.getElementById("marketMarginBtn");
-  sheet.classList.toggle("with-margin", marketMarginOn);
-  btn.textContent = marketMarginOn ? "📏 মার্জিন: চালু" : "📏 মার্জিন: বন্ধ";
-  btn.classList.toggle("btn-active", marketMarginOn);
-}
-
+// ---------- MARKET TABLE ----------
 function newMarket(existingData = null){
   currentMarketId = existingData ? existingData.id : null;
   document.getElementById("marketTitle").value = existingData ? existingData.title : "";
@@ -480,6 +561,7 @@ function newMarket(existingData = null){
   if(existingData && Array.isArray(existingData.rows) && existingData.rows.length){
     existingData.rows.forEach(r => addMarketRow(r));
   } else {
+    addMarketRow();
     addMarketRow();
     addMarketRow();
     addMarketRow();
@@ -496,49 +578,48 @@ function renderMarketHeader(){
 
   thead.innerHTML = `
     <tr>
-      <th style="width:46px">#</th>
-      <th style="min-width:145px">পণ্যের নাম</th>
-      <th style="width:185px">পরিমাণ ও একক</th>
-      <th style="width:235px">দর (টাকা, পরিমাণ ও একক)</th>
+      <th style="width:48px">#</th>
+      <th style="min-width:165px">পণ্যের নাম</th>
+      <th style="width:180px">পরিমাণ</th>
+      <th style="width:235px">দর</th>
       ${extraHeaders}
-      <th style="width:112px">মোট টাকা (৳)</th>
-      <th class="no-print" style="width:46px">মুছুন</th>
+      <th style="width:115px">মোট (৳)</th>
+      <th class="no-print" style="width:48px">মুছুন</th>
     </tr>
   `;
 }
 
 function addCustomColumn(){
-  const name = prompt("নতুন কলামের নাম লিখুন (যেমন: মন্তব্য / বকেয়া / ছাড়):");
+  const name = prompt("নতুন কলামের নাম লিখুন:");
   if(!name || !name.trim()) return;
   customColumns.push(name.trim());
-  const existingRows = collectMarketRows();
+  const rows = collectMarketRows();
   renderMarketHeader();
-  const tbody = document.getElementById("marketBody");
-  tbody.innerHTML = "";
-  existingRows.forEach(r => addMarketRow(r));
-  if(!existingRows.length) addMarketRow();
+  document.getElementById("marketBody").innerHTML = "";
+  rows.forEach(r => addMarketRow(r));
+  if(!rows.length) addMarketRow();
 }
 
 function removeCustomColumn(){
   if(!customColumns.length){ alert("কোনো অতিরিক্ত কলাম নেই।"); return; }
   customColumns.pop();
-  const existingRows = collectMarketRows();
+  const rows = collectMarketRows();
   renderMarketHeader();
-  const tbody = document.getElementById("marketBody");
-  tbody.innerHTML = "";
-  existingRows.forEach(r => addMarketRow(r));
+  document.getElementById("marketBody").innerHTML = "";
+  rows.forEach(r => addMarketRow(r));
 }
 
 function addMarketRow(data = {}){
   const tbody = document.getElementById("marketBody");
   const tr = document.createElement("tr");
   const rowNum = tbody.children.length + 1;
+  const bought = Boolean(data.bought);
+  if(bought) tr.classList.add("bought-row");
 
   const qty = data.qty ?? "";
   const qtyUnit = data.qtyUnit ?? "কেজি";
   const rate = data.rate ?? "";
   const rateSpanQty = data.rateSpanQty ?? 1;
-  // পুরনো ডেটা থাকলে "প্রতি " ছেঁটে নেওয়া হচ্ছে
   const rateBase = (data.rateBase ?? "কেজি").replace(/^প্রতি\s+/, "");
   const total = data.total ?? "";
   const extras = Array.isArray(data.extras) ? data.extras : [];
@@ -551,26 +632,36 @@ function addMarketRow(data = {}){
 
   tr.innerHTML = `
     <td class="row-num">${rowNum}</td>
-    <td><input type="text" class="item-input" placeholder="পণ্যের নাম" value="${escapeAttr(data.item || "")}" /></td>
+    <td>
+      <div class="item-cell-wrap">
+        <input type="checkbox" class="bought-check" title="কেনা হয়ে গেলে টিক দিন" ${bought ? "checked" : ""} onchange="toggleBoughtRow(this)" />
+        <input type="text" class="item-input" placeholder="পণ্যের নাম" value="${escapeAttr(data.item || "")}" />
+      </div>
+    </td>
     <td>
       <div class="cell-inline">
-        <input type="number" step="any" min="0" class="num-sm qtybox" placeholder="পরিমাণ" value="${escapeAttr(qty)}" oninput="recalcRow(this, 'qty')" />
+        <input type="number" step="any" min="0" class="num-sm qtybox" placeholder="0" value="${escapeAttr(qty)}" oninput="recalcRow(this, 'qty')" />
         <select class="qtyunit" onchange="onQtyUnitChange(this)">${qtyOptions}</select>
       </div>
     </td>
     <td>
       <div class="cell-inline">
-        <input type="number" step="any" min="0" class="num-sm ratebox" placeholder="দর ৳" value="${escapeAttr(rate)}" oninput="recalcRow(this, 'rate')" />
+        <input type="number" step="any" min="0" class="num-sm ratebox" placeholder="দর" value="${escapeAttr(rate)}" oninput="recalcRow(this, 'rate')" />
         <input type="number" step="any" min="0.01" class="num-sm ratespan" title="কত এককের দাম" value="${escapeAttr(rateSpanQty)}" oninput="recalcRow(this, 'rateSpan')" />
-        <select class="ratebase" onchange="onRateUnitChange(this)">${rateBaseOptions}</select>
+        <select class="ratebase" onchange="recalcRow(this, 'rateBase')">${rateBaseOptions}</select>
       </div>
     </td>
     ${extraCells}
     <td><input type="number" step="any" min="0" class="total-input" placeholder="0.00" value="${escapeAttr(total)}" oninput="recalcRow(this, 'total')" /></td>
-    <td class="no-print"><button type="button" class="btn-danger btn-sm" onclick="removeMarketRow(this)">✕</button></td>
+    <td class="no-print"><button type="button" class="btn-danger btn-sm" style="width:100%;height:100%;border-radius:0;justify-content:center" onclick="removeMarketRow(this)">✕</button></td>
   `;
   tbody.appendChild(tr);
   renumberRows();
+}
+
+function toggleBoughtRow(chk){
+  const tr = chk.closest("tr");
+  tr.classList.toggle("bought-row", chk.checked);
 }
 
 function removeLastRow(){
@@ -589,16 +680,6 @@ function onQtyUnitChange(sel){
   else if(val === "২৫০ গ্রাম") qtyInput.value = 250;
   else if(val === "৫০০ গ্রাম") qtyInput.value = 500;
   recalcRow(sel, "qtyUnit");
-}
-
-function onRateUnitChange(sel){
-  const tr = sel.closest("tr");
-  const spanInput = tr.querySelector(".ratespan");
-  const val = sel.value;
-  if(val === "১০০ গ্রাম" || val === "২৫০ গ্রাম" || val === "৫০০ গ্রাম"){
-    spanInput.value = 1;
-  }
-  recalcRow(sel, "rateBase");
 }
 
 function getEffectiveMultiplier(qty, qtyUnit, rateSpanQty, rateBase){
@@ -631,7 +712,7 @@ function recalcRow(el, source){
   if(source !== "total"){
     if(mult !== null && isFinite(rate)){
       const calcTotal = mult * rate;
-      totalEl.value = Number.isInteger(calcTotal) ? calcTotal : calcTotal.toFixed(2);
+      totalEl.value = calcTotal.toFixed(2);
     } else if(tr.querySelector(".qtybox").value === "" && rateEl.value === ""){
       totalEl.value = "";
     }
@@ -668,6 +749,7 @@ function updateGrandTotal(){
 function collectMarketRows(){
   const rows = [];
   document.querySelectorAll("#marketBody tr").forEach(tr=>{
+    const bought = tr.querySelector(".bought-check").checked;
     const item = tr.querySelector(".item-input").value.trim();
     const qty = tr.querySelector(".qtybox").value;
     const qtyUnit = tr.querySelector(".qtyunit").value;
@@ -676,8 +758,8 @@ function collectMarketRows(){
     const rateBase = tr.querySelector(".ratebase").value;
     const total = tr.querySelector(".total-input").value;
     const extras = Array.from(tr.querySelectorAll(".extra-col-input")).map(e => e.value);
-    if(item || qty || rate || total || extras.some(x => x.trim())){
-      rows.push({item, qty, qtyUnit, rate, rateSpanQty, rateBase, total, extras});
+    if(item || qty || rate || total || bought || extras.some(x => x.trim())){
+      rows.push({bought, item, qty, qtyUnit, rate, rateSpanQty, rateBase, total, extras});
     }
   });
   return rows;
@@ -701,43 +783,77 @@ function saveMarket(){
   alert("বাজারের হিসাব সেভ হয়েছে!");
 }
 
-// ---------- CUSTOM NOTE MARGINS & HIGHLIGHT ----------
-function addCustomMargin(){
-  const dir = document.getElementById("marginDir").value;
-  const pos = parseFloat(document.getElementById("marginPos").value);
-  if(isNaN(pos) || pos < 2 || pos > 98){
-    alert("২ থেকে ৯৮ এর মধ্যে একটি শতাংশ মান দিন।");
-    return;
+// ---------- NOTE SERIALS, MOVABLE MARGIN & HIGHLIGHT ----------
+function renderNoteSerials(){
+  const col = document.getElementById("noteSerialCol");
+  col.innerHTML = "";
+  for(let i = 1; i <= noteRowCount; i++){
+    const d = document.createElement("div");
+    d.className = "note-serial-row";
+    d.textContent = i;
+    col.appendChild(d);
   }
-  customMargins.push({ dir, pos });
-  renderCustomMargins();
+  const minH = noteRowCount * 34;
+  document.getElementById("noteWritingArea").style.minHeight = minH + "px";
+  document.getElementById("noteEditor").style.minHeight = minH + "px";
 }
 
-function undoCustomMargin(){
-  if(!customMargins.length) return;
-  customMargins.pop();
-  renderCustomMargins();
+function addNoteRow(){
+  noteRowCount += 2;
+  renderNoteSerials();
 }
 
-function clearCustomMargins(){
-  customMargins = [];
-  renderCustomMargins();
+function removeNoteRow(){
+  if(noteRowCount <= 4) return;
+  noteRowCount -= 2;
+  renderNoteSerials();
 }
 
-function renderCustomMargins(){
-  const layer = document.getElementById("customMarginsLayer");
-  layer.innerHTML = "";
-  customMargins.forEach(m => {
-    const line = document.createElement("div");
-    if(m.dir === "h"){
-      line.className = "h-margin-line";
-      line.style.top = m.pos + "%";
-    } else {
-      line.className = "v-margin-line";
-      line.style.left = m.pos + "%";
-    }
-    layer.appendChild(line);
+function applyMarginPosition(){
+  const line = document.getElementById("movableMarginLine");
+  const area = document.getElementById("noteWritingArea");
+  const maxLeft = Math.max(20, area.clientWidth - 20);
+  marginLeftPx = Math.max(10, Math.min(marginLeftPx, maxLeft || 260));
+  line.style.left = marginLeftPx + "px";
+  line.style.display = marginVisible ? "block" : "none";
+  document.getElementById("noteEditor").style.paddingLeft = (marginVisible ? marginLeftPx + 12 : 14) + "px";
+}
+
+function moveMarginBy(delta){
+  marginLeftPx += delta;
+  applyMarginPosition();
+}
+
+function toggleMarginVisibility(){
+  marginVisible = !marginVisible;
+  const btn = document.getElementById("marginVisBtn");
+  btn.textContent = marginVisible ? "মার্জিন: চালু" : "মার্জিন: বন্ধ";
+  btn.classList.toggle("btn-active", marginVisible);
+  applyMarginPosition();
+}
+
+function initDraggableMargin(){
+  const line = document.getElementById("movableMarginLine");
+  const area = document.getElementById("noteWritingArea");
+  let dragging = false;
+
+  const onMove = (clientX) => {
+    if(!dragging) return;
+    const rect = area.getBoundingClientRect();
+    let x = clientX - rect.left;
+    x = Math.max(10, Math.min(x, rect.width - 16));
+    marginLeftPx = Math.round(x);
+    applyMarginPosition();
+  };
+
+  line.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    dragging = true;
+    line.setPointerCapture(e.pointerId);
   });
+  line.addEventListener("pointermove", (e) => onMove(e.clientX));
+  line.addEventListener("pointerup", () => { dragging = false; });
+  line.addEventListener("pointercancel", () => { dragging = false; });
 }
 
 function setTextColor(color){
@@ -861,8 +977,14 @@ function newNote(existingData = null){
   currentNoteId = existingData ? existingData.id : null;
   document.getElementById("noteTitle").value = existingData ? existingData.title : "";
   document.getElementById("noteEditor").innerHTML = existingData ? existingData.content : "";
-  customMargins = existingData && Array.isArray(existingData.margins) ? [...existingData.margins] : [{ dir: "v", pos: 14 }];
-  renderCustomMargins();
+  if(existingData && typeof existingData.marginLeftPx === "number"){
+    marginLeftPx = existingData.marginLeftPx;
+  }
+  if(existingData && typeof existingData.noteRowCount === "number"){
+    noteRowCount = existingData.noteRowCount;
+  }
+  renderNoteSerials();
+  applyMarginPosition();
   currentNoteImages = existingData && Array.isArray(existingData.images) ? [...existingData.images] : [];
   renderNoteAttachments();
   showView("note");
@@ -913,16 +1035,16 @@ function saveNote(){
 
   if(currentNoteId){
     const idx = list.findIndex(x => x.id === currentNoteId);
-    if(idx > -1) list[idx] = {...list[idx], title, content: cleanedHtml, plainText, margins: customMargins, images: currentNoteImages, updatedAt: now};
+    if(idx > -1) list[idx] = {...list[idx], title, content: cleanedHtml, plainText, marginLeftPx, noteRowCount, images: currentNoteImages, updatedAt: now};
   } else {
     currentNoteId = "n_" + Date.now();
-    list.unshift({id: currentNoteId, title, content: cleanedHtml, plainText, margins: customMargins, images: currentNoteImages, createdAt: now, updatedAt: now});
+    list.unshift({id: currentNoteId, title, content: cleanedHtml, plainText, marginLeftPx, noteRowCount, images: currentNoteImages, createdAt: now, updatedAt: now});
   }
   setStorage(NOTE_KEY, list);
   alert("নোট সেভ হয়েছে!");
 }
 
-// ---------- SAVED & AGE (WITH BIRTH WEEKDAY) ----------
+// ---------- SAVED & AGE CALCULATOR ----------
 function renderSavedList(){
   const filter = document.getElementById("savedFilter").value;
   const query = document.getElementById("savedSearch").value.trim().toLowerCase();
@@ -984,17 +1106,50 @@ function deleteSavedItem(type, id){
   renderSavedList();
 }
 
-function calculateAge(){
-  const bVal = document.getElementById("birthDate").value;
-  const tVal = document.getElementById("targetDate").value;
-  const resBox = document.getElementById("ageResult");
-  if(!bVal || !tVal){ alert("জন্ম তারিখ ও হিসাবের তারিখ নির্বাচন করুন।"); return; }
+function initAgeDropdowns(){
+  const daySel = document.getElementById("birthDay");
+  const monthSel = document.getElementById("birthMonth");
+  const yearSel = document.getElementById("birthYear");
 
-  const birth = new Date(bVal + "T00:00:00");
+  daySel.innerHTML = `<option value="">তারিখ</option>` + Array.from({length: 31}, (_, i) => `<option value="${i+1}">${i+1}</option>`).join("");
+  monthSel.innerHTML = `<option value="">মাস</option>` + MONTHS_BN.map((m, i) => `<option value="${i+1}">${m}</option>`).join("");
+  const currentYear = new Date().getFullYear();
+  let yOpts = `<option value="">সাল</option>`;
+  for(let y = currentYear; y >= 1900; y--){
+    yOpts += `<option value="${y}">${y}</option>`;
+  }
+  yearSel.innerHTML = yOpts;
+}
+
+function resetAgeInputs(){
+  document.getElementById("birthDay").value = "";
+  document.getElementById("birthMonth").value = "";
+  document.getElementById("birthYear").value = "";
+  document.getElementById("ageYearsMonthsDays").textContent = "— বছর — মাস — দিন";
+  document.getElementById("ageBirthWeekday").textContent = "—";
+  document.getElementById("ageTotalDays").textContent = "— দিন";
+}
+
+function calculateAge(){
+  const d = parseInt(document.getElementById("birthDay").value, 10);
+  const m = parseInt(document.getElementById("birthMonth").value, 10);
+  const y = parseInt(document.getElementById("birthYear").value, 10);
+  const tVal = document.getElementById("targetDate").value;
+
+  if(!d || !m || !y || !tVal){
+    alert("জন্ম তারিখ, মাস, সাল ও হিসাবের তারিখ নির্বাচন করুন।");
+    return;
+  }
+
+  const birth = new Date(y, m - 1, d);
+  if(birth.getFullYear() !== y || birth.getMonth() !== m - 1 || birth.getDate() !== d){
+    alert("সঠিক জন্ম তারিখ নির্বাচন করুন।");
+    return;
+  }
+
   const target = new Date(tVal + "T00:00:00");
   if(target < birth){
-    resBox.classList.remove("hidden");
-    resBox.textContent = "হিসাবের তারিখ জন্ম তারিখের চেয়ে ছোট হতে পারবে না।";
+    alert("হিসাবের তারিখ জন্ম তারিখের চেয়ে ছোট হতে পারবে না।");
     return;
   }
 
@@ -1011,16 +1166,13 @@ function calculateAge(){
     years -= 1;
   }
 
-  const totalDays = Math.floor(Math.abs(target - birth) / 86400000);
-  const birthWeekday = WEEKDAYS_BN[birth.getDay()];
+  const birthUtc = Date.UTC(birth.getFullYear(), birth.getMonth(), birth.getDate());
+  const targetUtc = Date.UTC(target.getFullYear(), target.getMonth(), target.getDate());
+  const totalDays = Math.floor((targetUtc - birthUtc) / 86400000);
 
-  resBox.classList.remove("hidden");
-  resBox.innerHTML = `
-    বয়স: ${years} বছর, ${months} মাস, ${days} দিন
-    <div style="font-size:14px;font-weight:700;color:#0f172a;margin-top:6px">
-      জন্মবার: ${birthWeekday} • মোট দিন: ${totalDays} দিন
-    </div>
-  `;
+  document.getElementById("ageYearsMonthsDays").textContent = `${years} বছর ${months} মাস ${days} দিন`;
+  document.getElementById("ageBirthWeekday").textContent = WEEKDAYS_BN[birth.getDay()];
+  document.getElementById("ageTotalDays").textContent = `${totalDays} দিন`;
 }
 
 function getStorage(k){ try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } }
@@ -1028,7 +1180,7 @@ function setStorage(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
 function escapeHtml(s){ return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
 function escapeAttr(s){ return escapeHtml(s); }
 
-initWatermark();
+initApp();
 </script>
 </body>
 </html>
