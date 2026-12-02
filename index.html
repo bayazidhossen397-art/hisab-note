@@ -10,7 +10,7 @@
     --bg:#eef2f7;
     --card:#ffffff;
     --text:#0f172a;
-    --muted:#475569;
+    --muted:#64748b;
     --col-border:#1e293b;
     --row-border:#94a3b8;
     --primary:#2563eb;
@@ -29,7 +29,7 @@
     color:var(--text);
     min-height:100vh;
   }
-  .app{max-width:1060px;margin:0 auto;padding:10px 10px 44px}
+  .app{max-width:1080px;margin:0 auto;padding:10px 10px 44px}
 
   .nav-bar{
     display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;
@@ -54,6 +54,14 @@
   .btn-ghost{background:#f1f5f9;color:var(--text);border-color:#cbd5e1}
   .btn-ghost:hover{background:#e2e8f0}
   .btn-sm{padding:6px 10px;font-size:12.5px;border-radius:8px}
+
+  /* Active file/page indicator (only active page/file is colored) */
+  .nav-active-home{background:#0f172a !important;color:#fff !important;border-color:#0f172a !important}
+  .nav-active-market{background:var(--primary) !important;color:#fff !important;border-color:var(--primary) !important}
+  .nav-active-note{background:var(--purple) !important;color:#fff !important;border-color:var(--purple) !important}
+  .nav-active-saved{background:#0284c7 !important;color:#fff !important;border-color:#0284c7 !important}
+  .nav-active-age{background:#0d9488 !important;color:#fff !important;border-color:#0d9488 !important}
+
   .btn-active{outline:2px solid var(--primary);background:#dbeafe !important;color:#1e3a8a !important}
 
   .card{
@@ -62,24 +70,22 @@
   }
 
   /* Home */
-  .home-wrap{position:relative;overflow:hidden;min-height:360px;display:flex;flex-direction:column;justify-content:center}
+  .home-wrap{position:relative;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:center}
   .watermark-layer{
     position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
     pointer-events:none;z-index:0;opacity:0.08;
   }
   .watermark-layer img{max-width:75%;max-height:75%;object-fit:contain}
   .home-content{position:relative;z-index:1}
-  .home-title{text-align:center;margin:0 0 6px;font-size:23px;font-weight:800}
-  .home-sub{text-align:center;margin:0 0 18px;color:var(--muted);font-size:13.5px}
-  .menu-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:10px}
+  .home-title{text-align:center;margin:0 0 18px;font-size:24px;font-weight:800}
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:10px}
   .menu-btn{
-    padding:14px;border-radius:12px;background:#f8fafc;border:1.5px solid #cbd5e1;
-    display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;color:var(--text);
+    padding:18px 14px;border-radius:12px;background:#f8fafc;border:1.5px solid #cbd5e1;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--text);
   }
   .menu-btn:hover{border-color:var(--primary);background:#eff6ff}
-  .menu-icon{font-size:21px}
-  .menu-label{font-size:15.5px;font-weight:800}
-  .menu-desc{font-size:12px;color:var(--muted);font-weight:500}
+  .menu-icon{font-size:24px}
+  .menu-label{font-size:16px;font-weight:800}
 
   .toolbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between;margin-bottom:10px}
   .toolbar-left, .toolbar-right{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -90,7 +96,7 @@
   input:focus, select:focus{outline:none;border-color:var(--primary)}
   .title-input{width:100%;max-width:340px;font-size:15.5px !important;font-weight:800 !important}
 
-  /* Compact Ledger Grid matching screenshot */
+  /* Market Ledger Grid: Adjusted Qty narrower & Rate unit clearly aligned */
   .ledger-sheet{
     background:#ffffff;
     border:2px solid var(--col-border);
@@ -101,7 +107,7 @@
     width:100%;
     border-collapse:collapse;
     table-layout:fixed;
-    min-width:650px;
+    min-width:670px;
     background:#ffffff;
   }
   .ledger-table th{
@@ -119,17 +125,17 @@
     vertical-align:middle;background:#ffffff;
   }
   .col-serial{width:44px}
-  .col-item{width:165px}
-  .col-qty{width:132px}
-  .col-rate{width:168px}
-  .col-total{width:95px}
-  .col-del{width:40px}
+  .col-item{width:145px}
+  .col-qty{width:106px}
+  .col-rate{width:198px}
+  .col-total{width:125px}
+  .col-del{width:38px}
 
   .row-num{text-align:center !important;font-weight:800;color:#1e293b;font-size:13px;background:#f8fafc !important}
 
   .item-cell-wrap{display:flex;align-items:center;height:100%;width:100%}
   .bought-check{
-    width:16px;height:16px;margin:0 5px 0 6px;cursor:pointer;flex-shrink:0;
+    width:16px;height:16px;margin:0 4px 0 6px;cursor:pointer;flex-shrink:0;
     accent-color:var(--success);
   }
   .item-input{
@@ -141,13 +147,25 @@
   tr.bought-row .item-input{text-decoration:line-through;color:#64748b}
 
   .cell-inline{display:flex;align-items:center;height:100%;width:100%}
-  .cell-inline input.num-sm{
-    width:46px;height:100%;border:none;border-right:1px solid #94a3b8;
-    border-radius:0;padding:4px 2px;background:transparent;text-align:center;font-weight:700;font-size:13px;
+  .cell-inline input.qty-num{
+    width:40px;height:100%;border:none;border-right:1px solid #94a3b8;
+    border-radius:0;padding:3px 2px;background:transparent;text-align:center;font-weight:700;font-size:12.5px;
   }
-  .cell-inline select{
+  .cell-inline select.qtyunit{
     flex:1;height:100%;border:none;border-radius:0;padding:2px 2px;
-    background:transparent;font-size:12px;font-weight:800;min-width:0;
+    background:transparent;font-size:11.5px;font-weight:800;min-width:0;
+  }
+  .cell-inline input.rate-num{
+    width:46px;height:100%;border:none;border-right:1px solid #94a3b8;
+    border-radius:0;padding:3px 2px;background:transparent;text-align:center;font-weight:700;font-size:12.5px;
+  }
+  .cell-inline input.ratespan{
+    width:42px;height:100%;border:none;border-right:1px solid #94a3b8;
+    border-radius:0;padding:3px 2px;background:transparent;text-align:center;font-weight:700;font-size:12.5px;
+  }
+  .cell-inline select.ratebase{
+    flex:1;height:100%;border:none;border-radius:0;padding:2px 3px;
+    background:transparent;font-size:12px;font-weight:800;min-width:58px;
   }
   .total-input{
     width:100%;height:100%;border:none;border-radius:0;
@@ -157,16 +175,37 @@
     background:#eff6ff;outline:2px solid var(--primary);outline-offset:-2px;
   }
 
+  /* Summary Box: Left light unit guide, Right big total label + value directly below */
   .summary-box{
-    display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;
-    margin-top:10px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1.5px solid #cbd5e1;
+    display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px;
+    margin-top:10px;padding:12px 14px;border-radius:10px;background:#f8fafc;border:1.5px solid #cbd5e1;
   }
   .unit-guide{
-    font-size:13px;font-weight:700;color:#1e293b;line-height:1.65;
+    font-size:12.5px;font-weight:600;color:#94a3b8;line-height:1.65;
   }
-  .grand-total{font-size:19px;font-weight:900;color:var(--primary-2);align-self:center}
+  .total-panel{
+    min-width:170px;
+    max-width:100%;
+    padding:10px 14px;
+    border-radius:10px;
+    background:#eff6ff;
+    border:1.5px solid #93c5fd;
+    text-align:right;
+  }
+  .total-panel-label{
+    font-size:16px;
+    font-weight:900;
+    color:#0f172a;
+    margin-bottom:4px;
+  }
+  .grand-total{
+    font-size:21px;
+    font-weight:900;
+    color:var(--primary-2);
+    word-break:break-word;
+  }
 
-  /* Note Sheet */
+  /* Note Sheet: Editable column headers + working color & bold */
   .color-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
   .color-dot{
     width:24px;height:24px;border-radius:50%;border:2px solid #fff;
@@ -190,9 +229,14 @@
     background:#f1f5f9;
     border-bottom:2px solid var(--col-border);
     border-right:2px solid var(--col-border);
-    height:26px;padding:0;user-select:none;font-size:11.5px;color:#475569;font-weight:800;
+    height:30px;padding:0 12px 0 4px;user-select:none;font-size:12.5px;color:#0f172a;font-weight:800;
   }
   .note-table th:last-child, .note-table td:last-child{border-right:none}
+  .col-header-edit{
+    width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    outline:none;padding:2px 4px;text-align:center;font-weight:800;
+  }
+  .col-header-edit:focus{background:#dbeafe;border-radius:4px}
   .col-resizer{
     position:absolute;top:0;right:-4px;bottom:0;width:10px;
     cursor:col-resize;z-index:10;touch-action:none;
@@ -223,10 +267,13 @@
   }
 
   /* Saved & Age Calculator */
-  .saved-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));gap:10px}
+  .saved-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));gap:10px}
   .saved-card{
     border:1.5px solid #cbd5e1;border-radius:10px;padding:12px;background:#f8fafc;
     display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  }
+  .saved-card.active-saved-file{
+    border-color:#16a34a;background:#f0fdf4;box-shadow:0 0 0 2px rgba(22,163,74,0.2);
   }
   .saved-meta{font-size:12px;color:var(--muted)}
   .saved-title{font-size:15.5px;font-weight:800;margin:4px 0}
@@ -235,12 +282,31 @@
   .badge-note{background:#ede9fe;color:#6d28d9}
 
   .age-box{border:1.5px solid #94a3b8;border-radius:10px;padding:12px;background:#f8fafc;margin-bottom:10px}
-  .age-dmy-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:8px}
+  .age-dmy-grid{display:grid;grid-template-columns:repeat(3, minmax(85px, 1fr));gap:8px}
+  .age-dmy-item{
+    border:1px solid #cbd5e1;border-radius:8px;padding:6px;background:#ffffff;
+  }
   .age-result-card{
     border:1.5px solid #94a3b8;border-radius:10px;padding:12px;background:#ffffff;margin-bottom:8px;text-align:center;
   }
   .age-result-label{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:3px}
   .age-result-val{font-size:18px;font-weight:900;color:#0f172a}
+
+  /* PDF Preview Modal (shows full page + share/download/close) */
+  .pdf-modal{
+    position:fixed;inset:0;background:rgba(15,23,42,0.78);z-index:999;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+    padding:12px;overflow-y:auto;
+  }
+  .pdf-modal-bar{
+    width:100%;max-width:780px;background:#ffffff;border-radius:10px;
+    padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+    justify-content:space-between;margin-bottom:10px;box-shadow:0 8px 25px rgba(0,0,0,0.3);
+  }
+  .pdf-preview-sheet{
+    width:100%;max-width:780px;background:#ffffff;border-radius:8px;
+    padding:14px;box-shadow:0 12px 35px rgba(0,0,0,0.4);
+  }
 
   .hidden{display:none !important}
 
@@ -255,8 +321,9 @@
       background:#fff !important;
       margin:0 !important;
       padding:0 !important;
+      zoom:0.92;
     }
-    .no-print, .nav-bar, .col-del, .col-resizer, .bought-check{
+    .no-print, .nav-bar, .col-del, .col-resizer, .bought-check, .pdf-modal{
       display:none !important;
     }
     .app{
@@ -286,28 +353,39 @@
       border-color:#000 !important;
       font-size:12px !important;
     }
-    .cell-inline select{
+    .cell-inline select, .age-dmy-item select{
       appearance:none;
       -webkit-appearance:none;
-      padding-right:2px;
+      border:none !important;
+      background:transparent !important;
+      padding:2px 4px !important;
+      font-weight:800 !important;
+    }
+    .age-dmy-grid{
+      grid-template-columns:repeat(3, 1fr) !important;
+      gap:6px !important;
+    }
+    .age-dmy-item{
+      border:1.5px solid #000 !important;
+      padding:5px 8px !important;
     }
   }
 </style>
 </head>
 <body>
 <div class="app">
-  <!-- Compact Navigation Bar -->
+  <!-- Navigation Bar (only active page button is colored) -->
   <nav class="nav-bar no-print">
     <div class="nav-links">
-      <button class="btn-ghost btn-sm" onclick="showView('home')">🏠 হোম</button>
-      <button class="btn-primary btn-sm" onclick="newMarket()">🛒 নতুন বাজার</button>
-      <button class="btn-purple btn-sm" onclick="newNote()">📝 নতুন নোট</button>
-      <button class="btn-ghost btn-sm" onclick="showView('saved')">📂 সেভ ফাইল</button>
-      <button class="btn-ghost btn-sm" onclick="showView('age')">🎂 বয়স</button>
+      <button id="nav-home" class="btn-ghost btn-sm nav-active-home" onclick="showView('home')">🏠 হোম</button>
+      <button id="nav-market" class="btn-ghost btn-sm" onclick="newMarket()">🛒 নতুন বাজার</button>
+      <button id="nav-note" class="btn-ghost btn-sm" onclick="newNote()">📝 নতুন নোট</button>
+      <button id="nav-saved" class="btn-ghost btn-sm" onclick="showView('saved')">📂 সেভ ফাইল</button>
+      <button id="nav-age" class="btn-ghost btn-sm" onclick="showView('age')">🎂 বয়স</button>
     </div>
     <div class="nav-links">
       <button class="btn-dark btn-sm" onclick="printFullPage()">🖨️ প্রিন্ট</button>
-      <button class="btn-pdf btn-sm" onclick="exportCurrentPdf()">📄 PDF</button>
+      <button class="btn-pdf btn-sm" onclick="openPdfPreview()">📄 PDF</button>
     </div>
   </nav>
 
@@ -317,30 +395,25 @@
     <div class="home-content">
       <div class="toolbar no-print" style="justify-content:flex-end">
         <button class="btn-dark btn-sm" onclick="printFullPage()">🖨️ প্রিন্ট</button>
-        <button class="btn-pdf btn-sm" onclick="exportCurrentPdf()">📄 PDF</button>
+        <button class="btn-pdf btn-sm" onclick="openPdfPreview()">📄 PDF</button>
       </div>
       <h1 class="home-title">হিসাব নোট</h1>
-      <p class="home-sub">দ্বিমুখী বাজার হিসাব, কলাম-সারি নোট ও মোট দিনসহ বয়স ক্যালকুলেটর</p>
       <div class="menu-grid">
         <button class="menu-btn" onclick="newMarket()">
           <span class="menu-icon">🛒</span>
           <span class="menu-label">বাজারের লিস্ট</span>
-          <span class="menu-desc">হালি, পিস, গ্রাম, কেজি, মন ও টন অনুযায়ী নির্ভুল হিসাব</span>
         </button>
         <button class="menu-btn" onclick="newNote()">
           <span class="menu-icon">📝</span>
           <span class="menu-label">নতুন নোট যোগ করুন</span>
-          <span class="menu-desc">ইচ্ছামতো কলাম ও সারি নিন এবং কলাম টেনে ছোট-বড় করুন</span>
         </button>
         <button class="menu-btn" onclick="showView('saved')">
           <span class="menu-icon">📂</span>
           <span class="menu-label">সেভ করা ফাইল</span>
-          <span class="menu-desc">সংরক্ষিত বাজার ও নোট খুলুন বা মুছুন</span>
         </button>
         <button class="menu-btn" onclick="showView('age')">
           <span class="menu-icon">🎂</span>
           <span class="menu-label">বয়স ক্যালকুলেটর</span>
-          <span class="menu-desc">বয়স, জন্মবার ও মোট দিন হিসাব করুন</span>
         </button>
       </div>
     </div>
@@ -356,7 +429,7 @@
         <button class="btn-primary btn-sm" onclick="addMarketRow()">+ নতুন সারি</button>
         <button class="btn-success btn-sm" onclick="saveMarket()">💾 সেভ</button>
         <button class="btn-dark btn-sm" onclick="printFullPage()">🖨️ প্রিন্ট</button>
-        <button class="btn-pdf btn-sm" onclick="exportCurrentPdf()">📄 PDF</button>
+        <button class="btn-pdf btn-sm" onclick="openPdfPreview()">📄 PDF</button>
       </div>
     </div>
 
@@ -384,7 +457,10 @@
         1 হালি = 4 পিস<br>
         1 ডজন = 12 পিস
       </div>
-      <div class="grand-total">সর্বমোট: <span id="grandTotal">0.00</span> ৳</div>
+      <div class="total-panel">
+        <div class="total-panel-label">সর্বমোট</div>
+        <div class="grand-total"><span id="grandTotal">0.00</span> ৳</div>
+      </div>
     </div>
   </section>
 
@@ -401,7 +477,7 @@
         </label>
         <button class="btn-success btn-sm" onclick="saveNote()">💾 সেভ</button>
         <button class="btn-dark btn-sm" onclick="printFullPage()">🖨️ প্রিন্ট</button>
-        <button class="btn-pdf btn-sm" onclick="exportCurrentPdf()">📄 PDF</button>
+        <button class="btn-pdf btn-sm" onclick="openPdfPreview()">📄 PDF</button>
       </div>
     </div>
 
@@ -412,22 +488,22 @@
         <button type="button" class="btn-danger btn-sm" onclick="removeNoteColumn()">- কলাম</button>
         <button type="button" class="btn-ghost btn-sm" onclick="addSingleNoteRow()">+ ১টি সারি</button>
         <button type="button" class="btn-ghost btn-sm" onclick="removeSingleNoteRow()">- ১টি সারি</button>
-        <span style="font-size:12px;color:var(--muted)">(<b>⋮</b> ধরে টেনে কলাম ছোট-বড় করুন)</span>
+        <span style="font-size:12px;color:var(--muted)">(কলামের নামে লিখে নাম দিন, <b>⋮</b> ধরে ছোট-বড় করুন)</span>
       </div>
     </div>
 
-    <div class="color-bar no-print">
+    <div class="color-bar no-print" onmousedown="saveEditorSelection()">
       <span style="font-size:12.5px;color:var(--muted);font-weight:700">রং:</span>
-      <button type="button" class="color-dot" style="background:#0f172a" onclick="setTextColor('#0f172a')" title="কালো"></button>
-      <button type="button" class="color-dot" style="background:#dc2626" onclick="setTextColor('#dc2626')" title="লাল"></button>
-      <button type="button" class="color-dot" style="background:#16a34a" onclick="setTextColor('#16a34a')" title="সবুজ"></button>
-      <button type="button" class="color-dot" style="background:#2563eb" onclick="setTextColor('#2563eb')" title="নীল"></button>
-      <button type="button" class="color-dot" style="background:#d97706" onclick="setTextColor('#d97706')" title="কমলা"></button>
-      <button type="button" class="color-dot" style="background:#7c3aed" onclick="setTextColor('#7c3aed')" title="বেগুনি"></button>
+      <button type="button" class="color-dot" style="background:#0f172a" onclick="applyColorToSelection('#0f172a')" title="কালো"></button>
+      <button type="button" class="color-dot" style="background:#dc2626" onclick="applyColorToSelection('#dc2626')" title="লাল"></button>
+      <button type="button" class="color-dot" style="background:#16a34a" onclick="applyColorToSelection('#16a34a')" title="সবুজ"></button>
+      <button type="button" class="color-dot" style="background:#2563eb" onclick="applyColorToSelection('#2563eb')" title="নীল"></button>
+      <button type="button" class="color-dot" style="background:#d97706" onclick="applyColorToSelection('#d97706')" title="কমলা"></button>
+      <button type="button" class="color-dot" style="background:#7c3aed" onclick="applyColorToSelection('#7c3aed')" title="বেগুনি"></button>
 
       <button type="button" id="hlToggleBtn" class="btn-ghost btn-sm" onclick="toggleHighlightMode()">🖍️ হাইলাইট: বন্ধ</button>
       <button type="button" class="btn-ghost btn-sm" onclick="clearHighlightOnSelection()">হাইলাইট মুছুন</button>
-      <button type="button" class="btn-ghost btn-sm" onclick="document.execCommand('bold')"><b>B</b></button>
+      <button type="button" class="btn-ghost btn-sm" onclick="applyBoldToSelection()"><b>B</b></button>
     </div>
 
     <div class="note-sheet-wrap">
@@ -451,7 +527,7 @@
         </select>
         <input type="text" id="savedSearch" oninput="renderSavedList()" placeholder="খুঁজুন..." style="width:140px" />
         <button class="btn-dark btn-sm" onclick="printFullPage()">🖨️ প্রিন্ট</button>
-        <button class="btn-pdf btn-sm" onclick="exportCurrentPdf()">📄 PDF</button>
+        <button class="btn-pdf btn-sm" onclick="openPdfPreview()">📄 PDF</button>
       </div>
     </div>
     <div id="savedList" class="saved-grid"></div>
@@ -463,23 +539,23 @@
       <h2 style="margin:0;font-size:18px">🎂 বয়স ক্যালকুলেটর</h2>
       <div class="toolbar-right no-print">
         <button class="btn-dark btn-sm" onclick="printFullPage()">🖨️ প্রিন্ট</button>
-        <button class="btn-pdf btn-sm" onclick="exportCurrentPdf()">📄 PDF</button>
+        <button class="btn-pdf btn-sm" onclick="openPdfPreview()">📄 PDF</button>
       </div>
     </div>
 
     <div class="age-box">
       <div style="font-size:14px;font-weight:800;margin-bottom:8px">জন্মতারিখ দিন</div>
       <div class="age-dmy-grid">
-        <div>
-          <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:4px">জন্ম তারিখ</label>
+        <div class="age-dmy-item">
+          <label style="display:block;font-size:12px;font-weight:800;margin-bottom:3px;color:#334155">জন্ম তারিখ</label>
           <select id="birthDay" style="width:100%"></select>
         </div>
-        <div>
-          <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:4px">জন্ম মাস</label>
+        <div class="age-dmy-item">
+          <label style="display:block;font-size:12px;font-weight:800;margin-bottom:3px;color:#334155">জন্ম মাস</label>
           <select id="birthMonth" style="width:100%"></select>
         </div>
-        <div>
-          <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:4px">জন্ম সাল</label>
+        <div class="age-dmy-item">
+          <label style="display:block;font-size:12px;font-weight:800;margin-bottom:3px;color:#334155">জন্ম সাল</label>
           <select id="birthYear" style="width:100%"></select>
         </div>
       </div>
@@ -513,9 +589,22 @@
   </section>
 </div>
 
+<!-- PDF PREVIEW & SHARE MODAL (Shows full page PDF view, does not auto-download on click) -->
+<div id="pdfModal" class="pdf-modal hidden">
+  <div class="pdf-modal-bar">
+    <div style="font-weight:800;font-size:14px">📄 PDF প্রিভিউ (সম্পূর্ণ পৃষ্ঠা)</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn-primary btn-sm" onclick="shareCurrentPdf()">📤 শেয়ার করুন</button>
+      <button class="btn-success btn-sm" onclick="downloadCurrentPdf()">⬇️ ডাউনলোড PDF</button>
+      <button class="btn-danger btn-sm" onclick="closePdfPreview()">✕ বন্ধ করুন</button>
+    </div>
+  </div>
+  <div id="pdfPreviewContent" class="pdf-preview-sheet"></div>
+</div>
+
 <script>
-const MARKET_KEY = "hisab_markets_v10";
-const NOTE_KEY = "hisab_notes_v10";
+const MARKET_KEY = "hisab_markets_v11";
+const NOTE_KEY = "hisab_notes_v11";
 
 const WATERMARK_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220">
@@ -527,7 +616,6 @@ const WATERMARK_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
 const WEEKDAYS_BN = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
 const MONTHS_BN = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
 
-// Weight group (base = gram)
 const WEIGHT_IN_GRAM = {
   "গ্রাম": 1,
   "কেজি": 1000,
@@ -535,7 +623,6 @@ const WEIGHT_IN_GRAM = {
   "টন": 1000000
 };
 
-// Count group (base = piece: 1 হালি = 4 পিস, 1 ডজন = 12 পিস)
 const COUNT_IN_PIECE = {
   "পিস": 1,
   "হালি": 4,
@@ -548,7 +635,7 @@ const PRESET_GRAMS = {
   "৫০০ গ্রাম": 500
 };
 
-// লট বাদ দেওয়া হয়েছে
+// লট নেই
 const UNIT_OPTIONS = ["কেজি", "গ্রাম", "১০০ গ্রাম", "২৫০ গ্রাম", "৫০০ গ্রাম", "মন", "টন", "পিস", "হালি", "ডজন", "লিটার", "প্যাকেট"];
 
 let currentViewName = "home";
@@ -556,8 +643,10 @@ let currentMarketId = null;
 let currentNoteId = null;
 let currentNoteImages = [];
 
-let noteColWidths = [110, 260];
+let noteColHeaders = ["কলাম 1", "কলাম 2"];
+let noteColWidths = [120, 260];
 let noteGridRows = [];
+let savedSelectionRange = null;
 let highlightActive = false;
 let activeMarkEl = null;
 
@@ -565,6 +654,25 @@ function initApp(){
   document.getElementById("watermarkBox").innerHTML = `<img src="${WATERMARK_SVG}" alt="Watermark" />`;
   initAgeDropdowns();
   initDefaultNoteGrid();
+  updateNavActiveState();
+}
+
+function updateNavActiveState(){
+  const map = {
+    home: "nav-active-home",
+    market: "nav-active-market",
+    note: "nav-active-note",
+    saved: "nav-active-saved",
+    age: "nav-active-age"
+  };
+  ["home","market","note","saved","age"].forEach(v=>{
+    const btn = document.getElementById("nav-" + v);
+    if(!btn) return;
+    btn.className = "btn-ghost btn-sm";
+    if(v === currentViewName){
+      btn.classList.add(map[v]);
+    }
+  });
 }
 
 function showView(name){
@@ -572,6 +680,7 @@ function showView(name){
   ["home","market","note","saved","age"].forEach(v=>{
     document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
   });
+  updateNavActiveState();
   if(name === "saved") renderSavedList();
   if(name === "age"){
     const tInput = document.getElementById("targetDate");
@@ -580,15 +689,50 @@ function showView(name){
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
-// ---------- FULL-PAGE PRINT & DOWNLOADABLE PDF FOR MOBILE/PC ----------
+// ---------- FULL-PAGE PRINT & PDF PREVIEW WITH SHARE ----------
 function printFullPage(){
   window.print();
 }
 
-async function exportCurrentPdf(){
+function buildFullPageSnapshot(){
   const activeSection = document.getElementById("view-" + currentViewName);
-  if(!activeSection) return;
+  if(!activeSection) return null;
 
+  const clone = activeSection.cloneNode(true);
+  clone.classList.remove("hidden");
+  clone.style.boxShadow = "none";
+  clone.style.border = "none";
+  clone.style.width = "100%";
+  clone.querySelectorAll(".no-print, .col-del, .col-resizer, .bought-check").forEach(el => el.remove());
+
+  const origInputs = activeSection.querySelectorAll("input, select");
+  const cloneInputs = clone.querySelectorAll("input, select");
+  origInputs.forEach((orig, idx) => {
+    const cEl = cloneInputs[idx];
+    if(!cEl) return;
+    let displayVal = orig.value;
+    if(orig.tagName === "SELECT"){
+      displayVal = orig.options[orig.selectedIndex] ? orig.options[orig.selectedIndex].text : orig.value;
+    }
+    const box = document.createElement("div");
+    box.textContent = displayVal;
+    box.style.fontWeight = "800";
+    box.style.padding = "3px 6px";
+    box.style.display = "inline-block";
+    cEl.replaceWith(box);
+  });
+
+  const table = clone.querySelector(".ledger-table");
+  if(table){
+    table.style.minWidth = "100%";
+    table.style.width = "100%";
+    table.style.tableLayout = "auto";
+  }
+
+  return clone;
+}
+
+function getCurrentPdfFilename(){
   let rawTitle = "Hisab_Note";
   if(currentViewName === "market"){
     rawTitle = document.getElementById("marketTitle").value.trim() || "Bazar_Hisab";
@@ -599,79 +743,78 @@ async function exportCurrentPdf(){
   } else if(currentViewName === "saved"){
     rawTitle = "Saved_Files";
   }
-  const filename = rawTitle.replace(/[\\/:*?"<>|]/g, "_") + ".pdf";
+  return rawTitle.replace(/[\\/:*?"<>|]/g, "_") + ".pdf";
+}
 
-  if(typeof html2pdf === "undefined"){
-    alert("অফলাইনে সরাসরি PDF তৈরি না হলে প্রিন্ট মেনু থেকে 'Save as PDF' নির্বাচন করুন।");
-    window.print();
-    return;
-  }
+function openPdfPreview(){
+  const snap = buildFullPageSnapshot();
+  if(!snap) return;
+  const previewBox = document.getElementById("pdfPreviewContent");
+  previewBox.innerHTML = "";
+  previewBox.appendChild(snap);
+  document.getElementById("pdfModal").classList.remove("hidden");
+}
 
-  // Clone active view so inputs/selects show clean text in PDF without cutting off
-  const clone = activeSection.cloneNode(true);
-  clone.classList.remove("hidden");
-  clone.style.boxShadow = "none";
-  clone.style.border = "none";
-  clone.style.width = "100%";
-  clone.querySelectorAll(".no-print, .col-del, .col-resizer, .bought-check").forEach(el => el.remove());
+function closePdfPreview(){
+  document.getElementById("pdfModal").classList.add("hidden");
+}
 
-  // Replace inputs & selects with static visible values in clone
-  const origInputs = activeSection.querySelectorAll("input, select");
-  const cloneInputs = clone.querySelectorAll("input, select");
-  origInputs.forEach((orig, idx) => {
-    const cEl = cloneInputs[idx];
-    if(!cEl) return;
-    let displayVal = orig.value;
-    if(orig.tagName === "SELECT"){
-      displayVal = orig.options[orig.selectedIndex] ? orig.options[orig.selectedIndex].text : orig.value;
-    }
-    const span = document.createElement("span");
-    span.textContent = displayVal;
-    span.style.fontWeight = "700";
-    span.style.padding = "2px 4px";
-    span.style.display = "inline-block";
-    cEl.replaceWith(span);
-  });
-
+async function generatePdfBlob(){
+  const targetEl = document.getElementById("pdfPreviewContent") || buildFullPageSnapshot();
+  if(!targetEl || typeof html2pdf === "undefined") return null;
   const opt = {
-    margin: 8,
-    filename: filename,
+    margin: 7,
+    filename: getCurrentPdfFilename(),
     image: { type: "jpeg", quality: 0.98 },
     html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
     jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
   };
+  return await html2pdf().set(opt).from(targetEl).outputPdf("blob");
+}
 
-  try {
-    const worker = html2pdf().set(opt).from(clone);
-    const pdfBlob = await worker.outputPdf("blob");
-    const pdfFile = new File([pdfBlob], filename, { type: "application/pdf" });
-
-    // Download PDF directly
-    const url = URL.createObjectURL(pdfBlob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-
-    // Offer native mobile share sheet (WhatsApp, Messenger, Bluetooth, etc.) if supported
-    if(navigator.canShare && navigator.canShare({ files: [pdfFile] })){
-      setTimeout(() => {
-        if(confirm("PDF ডাউনলোড হয়েছে! এখনই অন্য মোবাইলে বা হোয়াটসঅ্যাপে শেয়ার করতে চান?")){
-          navigator.share({ files: [pdfFile], title: rawTitle }).catch(() => {});
-        }
-        URL.revokeObjectURL(url);
-      }, 400);
-    } else {
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
-    }
-  } catch(err){
+async function downloadCurrentPdf(){
+  const blob = await generatePdfBlob();
+  if(!blob){
     window.print();
+    return;
+  }
+  const filename = getCurrentPdfFilename();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+async function shareCurrentPdf(){
+  const blob = await generatePdfBlob();
+  if(!blob){
+    alert("এই ডিভাইসে সরাসরি PDF শেয়ার সমর্থিত না হলে প্রিন্ট মেনু থেকে শেয়ার/PDF ব্যবহার করুন।");
+    return;
+  }
+  const filename = getCurrentPdfFilename();
+  const pdfFile = new File([blob], filename, { type: "application/pdf" });
+
+  if(navigator.canShare && navigator.canShare({ files: [pdfFile] })){
+    try {
+      await navigator.share({
+        files: [pdfFile],
+        title: filename,
+        text: "হিসাব নোট PDF"
+      });
+    } catch(e){}
+  } else {
+    // Fallback: open blob in new tab / download so user can send via phone or PC
+    const url = URL.createObjectURL(blob);
+    window.open(url, "_blank");
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 }
 
-// ---------- MARKET TABLE (BIDIRECTIONAL CALCULATION & HALI/PIECE FIX) ----------
+// ---------- MARKET TABLE (BIDIRECTIONAL & ADJUSTED SIZES) ----------
 function newMarket(existingData = null){
   currentMarketId = existingData ? existingData.id : null;
   document.getElementById("marketTitle").value = existingData ? existingData.title : "";
@@ -717,14 +860,14 @@ function addMarketRow(data = {}){
     </td>
     <td>
       <div class="cell-inline">
-        <input type="number" step="any" min="0" class="num-sm qtybox" placeholder="0" value="${escapeAttr(qty)}" oninput="recalcRow(this, 'qty')" />
+        <input type="number" step="any" min="0" class="qty-num qtybox" placeholder="0" value="${escapeAttr(qty)}" oninput="recalcRow(this, 'qty')" />
         <select class="qtyunit" onchange="onUnitPresetChange(this, '.qtybox', 'qtyUnit')">${qtyOptions}</select>
       </div>
     </td>
     <td>
       <div class="cell-inline">
-        <input type="number" step="any" min="0" class="num-sm ratebox" placeholder="দর" value="${escapeAttr(rate)}" oninput="recalcRow(this, 'rate')" />
-        <input type="number" step="any" min="0.01" class="num-sm ratespan" title="কত এককের দাম" value="${escapeAttr(rateSpanQty)}" oninput="recalcRow(this, 'rateSpan')" />
+        <input type="number" step="any" min="0" class="rate-num ratebox" placeholder="দর" value="${escapeAttr(rate)}" oninput="recalcRow(this, 'rate')" />
+        <input type="number" step="any" min="0.01" class="ratespan" title="কত এককের দাম" value="${escapeAttr(rateSpanQty)}" oninput="recalcRow(this, 'rateSpan')" />
         <select class="ratebase" onchange="onUnitPresetChange(this, '.ratespan', 'rateBase')">${rateBaseOptions}</select>
       </div>
     </td>
@@ -765,7 +908,6 @@ function fromBaseValue(baseVal, targetUnit){
   return baseVal;
 }
 
-// ১ হালি = ৪ পিস এবং ওজন ও গণনা এককের নিখুঁত অনুপাত
 function getEffectiveMultiplier(qty, qtyUnit, rateSpanQty, rateBase){
   if(!isFinite(qty) || qty <= 0) return null;
   const span = (isFinite(rateSpanQty) && rateSpanQty > 0) ? rateSpanQty : 1;
@@ -799,12 +941,10 @@ function recalcRow(el, source){
   const total = parseFloat(totalEl.value);
 
   if(source !== "total"){
-    // পরিমাণ বা দর দিলে মোট টাকা অটোমেটিক উঠবে
     const mult = getEffectiveMultiplier(qty, qtyUnit, rateSpanQty, rateBase);
     if(mult !== null && isFinite(rate)){
       totalEl.value = (mult * rate).toFixed(2);
     } else if(isFinite(total) && total > 0 && isFinite(rate) && rate > 0 && (source === "rate" || source === "rateSpan" || source === "rateBase")){
-      // মোট টাকা ও দর থাকলে পরিমাণ অটো উঠবে
       const span = (isFinite(rateSpanQty) && rateSpanQty > 0) ? rateSpanQty : 1;
       const rBase = toBaseValue(span, rateBase);
       const qBase = toBaseValue(1, qtyUnit);
@@ -818,18 +958,15 @@ function recalcRow(el, source){
       totalEl.value = "";
     }
   } else {
-    // মোট টাকা দিলে অন্য ঘরগুলো (দর অথবা পরিমাণ) অটোমেটিক উঠবে
     if(!isFinite(total) || total < 0){
       updateGrandTotal();
       return;
     }
     const mult = getEffectiveMultiplier(qty, qtyUnit, rateSpanQty, rateBase);
     if(mult !== null && mult > 0){
-      // পরিমাণ দেওয়া থাকলে দর অটোমেটিক উঠবে
       const calcRate = total / mult;
       rateEl.value = Number.isInteger(calcRate) ? calcRate : calcRate.toFixed(2);
     } else if(isFinite(rate) && rate > 0){
-      // দর দেওয়া থাকলে এবং পরিমাণ ফাঁকা থাকলে পরিমাণ অটোমেটিক উঠবে
       const span = (isFinite(rateSpanQty) && rateSpanQty > 0) ? rateSpanQty : 1;
       const rBase = toBaseValue(span, rateBase);
       const qBase = toBaseValue(1, qtyUnit);
@@ -901,14 +1038,19 @@ function saveMarket(){
   alert("বাজারের হিসাব সেভ হয়েছে!");
 }
 
-// ---------- NOTE GRID: MULTIPLE RESIZABLE COLUMNS & SINGLE-STEP ROWS ----------
+// ---------- NOTE GRID: CUSTOM COLUMN NAMES, RESIZE, WORKING COLOR & BOLD ----------
 function initDefaultNoteGrid(){
-  noteColWidths = [110, 260];
+  noteColHeaders = ["কলাম 1", "কলাম 2"];
+  noteColWidths = [120, 260];
   noteGridRows = Array.from({length: 10}, () => ["", ""]);
   renderNoteGrid();
 }
 
 function syncNoteGridFromDom(){
+  const ths = document.querySelectorAll("#noteHead th .col-header-edit");
+  if(ths.length){
+    noteColHeaders = Array.from(ths).map((el, i) => el.innerText.trim() || ("কলাম " + (i + 1)));
+  }
   const trs = document.querySelectorAll("#noteBody tr");
   if(!trs.length) return;
   noteGridRows = Array.from(trs).map(tr =>
@@ -922,8 +1064,9 @@ function renderNoteGrid(){
 
   let headHtml = `<tr><th class="note-serial-cell">ক্র:</th>`;
   noteColWidths.forEach((w, cIdx) => {
+    const colTitle = noteColHeaders[cIdx] || ("কলাম " + (cIdx + 1));
     headHtml += `<th style="width:${w}px;min-width:${w}px;max-width:${w}px">
-      কলাম ${cIdx + 1}
+      <div class="col-header-edit" contenteditable="true" title="কলামের নাম লিখুন" oninput="noteColHeaders[${cIdx}]=this.innerText">${escapeHtml(colTitle)}</div>
       <span class="col-resizer no-print" data-col="${cIdx}" title="ডানে-বামে টেনে কলাম ছোট-বড় করুন"></span>
     </th>`;
   });
@@ -936,7 +1079,7 @@ function renderNoteGrid(){
     noteColWidths.forEach((w, cIdx) => {
       const cellHtml = rowCells[cIdx] || "";
       bodyHtml += `<td style="width:${w}px;min-width:${w}px;max-width:${w}px">
-        <div class="note-cell-edit" contenteditable="true" oninput="handleNoteInput()" onclick="handleNoteClick()">${cellHtml}</div>
+        <div class="note-cell-edit" contenteditable="true" oninput="handleNoteInput()" onclick="handleNoteClick()" onmouseup="saveEditorSelection()" onkeyup="saveEditorSelection()">${cellHtml}</div>
       </td>`;
     });
     bodyHtml += `</tr>`;
@@ -955,7 +1098,7 @@ function attachColumnResizers(){
 
     const onMove = (clientX) => {
       if(!dragging) return;
-      const newW = Math.max(48, Math.min(700, startW + (clientX - startX)));
+      const newW = Math.max(54, Math.min(700, startW + (clientX - startX)));
       noteColWidths[colIndex] = Math.round(newW);
       const th = document.querySelectorAll("#noteHead th")[colIndex + 1];
       if(th){
@@ -988,6 +1131,8 @@ function attachColumnResizers(){
 
 function addNoteColumn(){
   syncNoteGridFromDom();
+  const nextNum = noteColHeaders.length + 1;
+  noteColHeaders.push("কলাম " + nextNum);
   noteColWidths.push(140);
   noteGridRows.forEach(r => r.push(""));
   renderNoteGrid();
@@ -999,6 +1144,7 @@ function removeNoteColumn(){
     return;
   }
   syncNoteGridFromDom();
+  noteColHeaders.pop();
   noteColWidths.pop();
   noteGridRows.forEach(r => r.pop());
   renderNoteGrid();
@@ -1020,8 +1166,50 @@ function removeSingleNoteRow(){
   renderNoteGrid();
 }
 
-function setTextColor(color){
+function saveEditorSelection(){
+  const sel = window.getSelection();
+  if(!sel || sel.rangeCount === 0) return;
+  const range = sel.getRangeAt(0);
+  const container = range.commonAncestorContainer;
+  const cell = container.nodeType === 3 ? container.parentElement.closest(".note-cell-edit") : container.closest && container.closest(".note-cell-edit");
+  if(cell){
+    savedSelectionRange = range.cloneRange();
+  }
+}
+
+function restoreEditorSelection(){
+  const sel = window.getSelection();
+  if(!sel) return false;
+  if(savedSelectionRange){
+    sel.removeAllRanges();
+    sel.addRange(savedSelectionRange);
+    return true;
+  }
+  const firstCell = document.querySelector(".note-cell-edit");
+  if(firstCell){
+    firstCell.focus();
+    const r = document.createRange();
+    r.selectNodeContents(firstCell);
+    r.collapse(false);
+    sel.removeAllRanges();
+    sel.addRange(r);
+    return true;
+  }
+  return false;
+}
+
+function applyColorToSelection(color){
+  restoreEditorSelection();
+  document.execCommand("styleWithCSS", false, true);
   document.execCommand("foreColor", false, color);
+  saveEditorSelection();
+}
+
+function applyBoldToSelection(){
+  restoreEditorSelection();
+  document.execCommand("styleWithCSS", false, false);
+  document.execCommand("bold", false, null);
+  saveEditorSelection();
 }
 
 function toggleHighlightMode(){
@@ -1030,6 +1218,7 @@ function toggleHighlightMode(){
   btn.textContent = highlightActive ? "🖍️ হাইলাইট: চালু" : "🖍️ হাইলাইট: বন্ধ";
   btn.classList.toggle("btn-active", highlightActive);
 
+  restoreEditorSelection();
   const sel = window.getSelection();
   if(highlightActive){
     if(sel && sel.rangeCount > 0 && !sel.isCollapsed){
@@ -1098,6 +1287,7 @@ function exitHighlightMark(){
 }
 
 function handleNoteInput(){
+  saveEditorSelection();
   if(!highlightActive) return;
   const sel = window.getSelection();
   if(!sel || sel.rangeCount === 0) return;
@@ -1108,6 +1298,7 @@ function handleNoteInput(){
 }
 
 function handleNoteClick(){
+  saveEditorSelection();
   if(!highlightActive) return;
   const sel = window.getSelection();
   if(!sel || sel.rangeCount === 0) return;
@@ -1118,6 +1309,7 @@ function handleNoteClick(){
 }
 
 function clearHighlightOnSelection(){
+  restoreEditorSelection();
   const sel = window.getSelection();
   if(!sel || sel.rangeCount === 0) return;
   const range = sel.getRangeAt(0);
@@ -1135,10 +1327,14 @@ function newNote(existingData = null){
   currentNoteId = existingData ? existingData.id : null;
   document.getElementById("noteTitle").value = existingData ? existingData.title : "";
   if(existingData && Array.isArray(existingData.noteColWidths) && Array.isArray(existingData.noteGridRows)){
+    noteColHeaders = Array.isArray(existingData.noteColHeaders)
+      ? [...existingData.noteColHeaders]
+      : existingData.noteColWidths.map((_, i) => "কলাম " + (i + 1));
     noteColWidths = [...existingData.noteColWidths];
     noteGridRows = existingData.noteGridRows.map(r => [...r]);
   } else {
-    noteColWidths = [110, 260];
+    noteColHeaders = ["কলাম 1", "কলাম 2"];
+    noteColWidths = [120, 260];
     noteGridRows = Array.from({length: 10}, () => ["", ""]);
   }
   renderNoteGrid();
@@ -1192,10 +1388,10 @@ function saveNote(){
 
   if(currentNoteId){
     const idx = list.findIndex(x => x.id === currentNoteId);
-    if(idx > -1) list[idx] = {...list[idx], title, noteColWidths, noteGridRows: cleanedRows, plainText, images: currentNoteImages, updatedAt: now};
+    if(idx > -1) list[idx] = {...list[idx], title, noteColHeaders, noteColWidths, noteGridRows: cleanedRows, plainText, images: currentNoteImages, updatedAt: now};
   } else {
     currentNoteId = "n_" + Date.now();
-    list.unshift({id: currentNoteId, title, noteColWidths, noteGridRows: cleanedRows, plainText, images: currentNoteImages, createdAt: now, updatedAt: now});
+    list.unshift({id: currentNoteId, title, noteColHeaders, noteColWidths, noteGridRows: cleanedRows, plainText, images: currentNoteImages, createdAt: now, updatedAt: now});
   }
   setStorage(NOTE_KEY, list);
   alert("নোট সেভ হয়েছে!");
@@ -1229,8 +1425,9 @@ function renderSavedList(){
 
   combined.forEach(item=>{
     const div = document.createElement("div");
-    div.className = "saved-card";
     const isMarket = item._type === "market";
+    const isCurrentOpen = (isMarket && item.id === currentMarketId) || (!isMarket && item.id === currentNoteId);
+    div.className = "saved-card" + (isCurrentOpen ? " active-saved-file" : "");
     div.innerHTML = `
       <div>
         <span class="badge ${isMarket ? "badge-market" : "badge-note"}">${isMarket ? "🛒 বাজারের হিসাব" : "📝 নোট"}</span>
@@ -1258,8 +1455,13 @@ function openSavedItem(type, id){
 
 function deleteSavedItem(type, id){
   if(!confirm("আপনি কি এই ফাইলটি মুছে ফেলতে চান?")) return;
-  if(type === "market") setStorage(MARKET_KEY, getStorage(MARKET_KEY).filter(x => x.id !== id));
-  else setStorage(NOTE_KEY, getStorage(NOTE_KEY).filter(x => x.id !== id));
+  if(type === "market"){
+    if(currentMarketId === id) currentMarketId = null;
+    setStorage(MARKET_KEY, getStorage(MARKET_KEY).filter(x => x.id !== id));
+  } else {
+    if(currentNoteId === id) currentNoteId = null;
+    setStorage(NOTE_KEY, getStorage(NOTE_KEY).filter(x => x.id !== id));
+  }
   renderSavedList();
 }
 
