@@ -71,10 +71,14 @@
   /* Home */
   .home-wrap{position:relative;overflow:hidden;min-height:380px;display:flex;flex-direction:column;justify-content:center}
   .watermark-layer{
-    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    pointer-events:none;z-index:0;opacity:0.08;
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    pointer-events:none;z-index:0;opacity:0.09;user-select:none;text-align:center;padding:16px;
   }
   .watermark-layer img{max-width:75%;max-height:75%;object-fit:contain}
+  .watermark-name{
+    font-size:30px;font-weight:900;color:#0f172a;letter-spacing:0.5px;
+    transform:rotate(-14deg);line-height:1.3;
+  }
   .home-content{position:relative;z-index:1}
   .home-title{text-align:center;margin:0 0 20px;font-size:24px;font-weight:800}
   .menu-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:10px}
@@ -303,9 +307,9 @@
   .age-result-label{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:3px}
   .age-result-val{font-size:18px;font-weight:900;color:#0f172a}
 
-  /* PDF Preview Modal */
+  /* PDF Preview Modal & Clean Document Styling */
   .pdf-modal{
-    position:fixed;inset:0;background:rgba(15,23,42,0.8);z-index:999;
+    position:fixed;inset:0;background:rgba(15,23,42,0.85);z-index:999;
     display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
     padding:10px;overflow-y:auto;
   }
@@ -316,28 +320,38 @@
   }
   .pdf-preview-sheet{
     width:100%;max-width:860px;background:#ffffff;border-radius:8px;
-    padding:12px;box-shadow:0 12px 35px rgba(0,0,0,0.4);overflow-x:auto;
+    padding:14px;box-shadow:0 12px 35px rgba(0,0,0,0.4);overflow-x:auto;
   }
+  .pdf-clean-doc{
+    width:794px;
+    max-width:100%;
+    margin:0 auto;
+    background:#ffffff;
+    color:#0f172a;
+    font-family:"Noto Sans Bengali", system-ui, sans-serif;
+  }
+  .pdf-doc-header{
+    display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:2px solid #0f172a;padding-bottom:6px;margin-bottom:10px;gap:10px;
+  }
+  .pdf-doc-title{font-size:16px;font-weight:900;color:#0f172a;margin:0}
+  .pdf-doc-sub{font-size:11px;font-weight:700;color:#475569}
+  .pdf-clean-table{
+    width:100%;border-collapse:collapse;table-layout:fixed;background:#ffffff;
+  }
+  .pdf-clean-table th{
+    background:#e2e8f0;color:#0f172a;font-size:11px;font-weight:900;
+    border:1.5px solid #0f172a;padding:6px 5px;text-align:center;
+  }
+  .pdf-clean-table td{
+    font-size:11px;font-weight:700;color:#0f172a;
+    border:1px solid #1e293b;padding:5px 6px;vertical-align:middle;word-break:break-word;
+  }
+  .pdf-clean-table td.num-col{text-align:center;font-weight:800}
+  .pdf-clean-table td.amt-col{text-align:right;font-weight:900}
+  .pdf-clean-table tr.bought-pdf td{opacity:0.48;text-decoration:line-through}
 
   .hidden{display:none !important}
-
-  /* Clean Export Styling (keeps inputs/selects properly aligned without breaking words) */
-  .export-clean-mode .no-print,
-  .export-clean-mode .col-del,
-  .export-clean-mode .col-resizer,
-  .export-clean-mode .bought-check{
-    display:none !important;
-  }
-  .export-clean-mode input,
-  .export-clean-mode select{
-    appearance:none !important;
-    -webkit-appearance:none !important;
-    background-image:none !important;
-    border:none !important;
-    background:transparent !important;
-    color:#0f172a !important;
-    font-weight:800 !important;
-  }
 
   @page{
     size:A4 portrait;
@@ -366,49 +380,6 @@
       padding:0 !important;
       margin:0 !important;
       width:100% !important;
-      break-inside:avoid;
-      page-break-inside:avoid;
-    }
-    .ledger-sheet, .note-sheet-wrap{
-      overflow:visible !important;
-      width:100% !important;
-      border:2px solid #000 !important;
-    }
-    .ledger-table{
-      min-width:100% !important;
-      width:100% !important;
-      table-layout:fixed !important;
-    }
-    .ledger-table th, .ledger-table td{
-      border-color:#000 !important;
-      font-size:12px !important;
-    }
-    select{
-      appearance:none !important;
-      -webkit-appearance:none !important;
-      background-image:none !important;
-      border:none !important;
-      background:transparent !important;
-      padding:2px 4px !important;
-      font-weight:800 !important;
-      color:#000 !important;
-    }
-    input{
-      border:none !important;
-      background:transparent !important;
-      color:#000 !important;
-    }
-    .total-input{
-      background:transparent !important;
-      color:#000 !important;
-    }
-    .age-dmy-grid{
-      grid-template-columns:repeat(3, 1fr) !important;
-      gap:6px !important;
-    }
-    .age-dmy-item{
-      border:1.5px solid #000 !important;
-      padding:6px 8px !important;
     }
   }
 </style>
@@ -641,10 +612,10 @@ const MARKET_KEY = "hisab_markets_v16";
 const NOTE_KEY = "hisab_notes_v16";
 
 const WATERMARK_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220">
-  <rect x="10" y="10" width="400" height="200" rx="24" fill="none" stroke="#1e293b" stroke-width="3" stroke-dasharray="10 8"/>
-  <text x="210" y="100" text-anchor="middle" font-size="36" font-weight="bold" fill="#1e293b" font-family="sans-serif">হিসাব নোট</text>
-  <text x="210" y="145" text-anchor="middle" font-size="18" fill="#334155" font-family="sans-serif">MD. Bayazid Hossen</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="230" viewBox="0 0 440 230">
+  <rect x="10" y="10" width="420" height="210" rx="24" fill="none" stroke="#1e293b" stroke-width="3" stroke-dasharray="10 8"/>
+  <text x="220" y="96" text-anchor="middle" font-size="34" font-weight="bold" fill="#1e293b" font-family="sans-serif">হিসাব নোট</text>
+  <text x="220" y="148" text-anchor="middle" font-size="24" font-weight="bold" fill="#0f172a" font-family="sans-serif">MD.Bayazid Hossen</text>
 </svg>`);
 
 const WEEKDAYS_BN = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
@@ -756,7 +727,10 @@ let highlightActive = false;
 let activeMarkEl = null;
 
 function initApp(){
-  document.getElementById("watermarkBox").innerHTML = `<img src="${WATERMARK_SVG}" alt="Watermark" />`;
+  document.getElementById("watermarkBox").innerHTML = `
+    <img src="${WATERMARK_SVG}" alt="Watermark" />
+    <div class="watermark-name">MD.Bayazid Hossen</div>
+  `;
   initAgeDropdowns();
   initDefaultNoteGrid();
   updateNavActiveState();
@@ -806,53 +780,151 @@ function printFullPage(){
 }
 
 function buildCleanSnapshotForExport(){
-  const activeSection = document.getElementById("view-" + currentViewName);
-  if(!activeSection) return null;
+  const docWrap = document.createElement("div");
+  docWrap.className = "pdf-clean-doc";
+  const nowStr = new Date().toLocaleString("bn-BD");
 
-  const origControls = activeSection.querySelectorAll("input, select");
-  const origValues = Array.from(origControls).map(el => el.value);
+  if(currentViewName === "market"){
+    const title = document.getElementById("marketTitle").value.trim() || "বাজারের হিসাব";
+    const grandTotal = document.getElementById("grandTotal").textContent || "0.00";
+    const grandTotalWords = document.getElementById("grandTotalWords").textContent || "শূন্য টাকা মাত্র";
 
-  const clone = activeSection.cloneNode(true);
-  clone.classList.remove("hidden");
-  clone.classList.add("export-clean-mode");
-  clone.style.boxShadow = "none";
-  clone.style.border = "none";
-  clone.style.width = "100%";
-  clone.style.maxWidth = "100%";
-  clone.querySelectorAll(".no-print, .col-del, .col-resizer, .bought-check").forEach(el => el.remove());
+    let rowsHtml = "";
+    let idx = 0;
+    document.querySelectorAll("#marketBody tr").forEach(tr => {
+      const bought = tr.querySelector(".bought-check").checked;
+      const item = tr.querySelector(".item-input").value.trim();
+      const qty = tr.querySelector(".qtybox").value.trim();
+      const qtyUnit = tr.querySelector(".qtyunit").value;
+      const rate = tr.querySelector(".ratebox").value.trim();
+      const rateSpan = tr.querySelector(".ratespan").value.trim();
+      const rateBase = tr.querySelector(".ratebase").value;
+      const total = tr.querySelector(".total-input").value.trim();
 
-  const cloneControls = clone.querySelectorAll("input, select");
-  cloneControls.forEach((cEl, idx) => {
-    const val = origValues[idx] ?? "";
-    if(cEl.tagName === "SELECT"){
-      cEl.value = val;
-      if(cEl.value !== val){
-        const opt = Array.from(cEl.options).find(o => o.text === val || o.value === val);
-        if(opt) cEl.value = opt.value;
-      }
-    } else {
-      cEl.value = val;
-      cEl.setAttribute("value", val);
+      if(!item && !qty && !rate && !total) return;
+      idx += 1;
+
+      const qtyText = qty ? `${qty} ${qtyUnit}` : "";
+      const spanPart = (rateSpan && rateSpan !== "1") ? `${rateSpan} ${rateBase}` : rateBase;
+      const rateText = rate ? `${rate} ৳ / ${spanPart}` : "";
+      const totalText = total ? `${Number(total).toFixed(2)}` : "";
+
+      rowsHtml += `
+        <tr class="${bought ? "bought-pdf" : ""}">
+          <td class="num-col" style="width:7%">${idx}</td>
+          <td style="width:31%">${escapeHtml(item || "—")}</td>
+          <td class="num-col" style="width:18%">${escapeHtml(qtyText || "—")}</td>
+          <td class="num-col" style="width:26%">${escapeHtml(rateText || "—")}</td>
+          <td class="amt-col" style="width:18%">${escapeHtml(totalText || "0.00")}</td>
+        </tr>
+      `;
+    });
+
+    if(!rowsHtml){
+      rowsHtml = `<tr><td colspan="5" class="num-col">কোনো তথ্য নেই</td></tr>`;
     }
-  });
 
-  const table = clone.querySelector(".ledger-table");
-  if(table){
-    table.style.minWidth = "100%";
-    table.style.width = "100%";
-    table.style.tableLayout = "fixed";
-    table.querySelectorAll("th, td").forEach(cell => {
-      cell.style.borderColor = "#1e293b";
-      cell.style.padding = "4px";
-    });
-    table.querySelectorAll("input, select").forEach(ctrl => {
-      ctrl.style.fontSize = "11.5px";
-      ctrl.style.padding = "2px 3px";
-      ctrl.style.whiteSpace = "nowrap";
-    });
+    docWrap.innerHTML = `
+      <div class="pdf-doc-header">
+        <h3 class="pdf-doc-title">${escapeHtml(title)}</h3>
+        <div class="pdf-doc-sub">${escapeHtml(nowStr)}</div>
+      </div>
+      <table class="pdf-clean-table">
+        <thead>
+          <tr>
+            <th style="width:7%">ক্র:</th>
+            <th style="width:31%">পণ্যের নাম</th>
+            <th style="width:18%">পরিমাণ</th>
+            <th style="width:26%">দর</th>
+            <th style="width:18%">মোট (৳)</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:10px;padding:8px 10px;border:1.5px solid #1e293b;border-radius:6px;background:#f8fafc">
+        <div style="font-size:10px;color:#334155;line-height:1.5">
+          <div>1 কেজি = 1000 গ্রাম • 1 মন = 40 কেজি • 1 টন = 1000 কেজি</div>
+          <div>1 হালি = 4 পিস • 1 ডজন = 12 পিস</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:11px;font-weight:800;color:#334155">সর্বমোট</div>
+          <div style="font-size:15px;font-weight:900;color:#1d4ed8">${escapeHtml(grandTotal)} ৳</div>
+          <div style="font-size:10.5px;font-weight:800;color:#0f172a">${escapeHtml(grandTotalWords)}</div>
+        </div>
+      </div>
+    `;
+    return docWrap;
   }
 
-  return clone;
+  if(currentViewName === "note"){
+    syncNoteGridFromDom();
+    const title = document.getElementById("noteTitle").value.trim() || "নোট শিট";
+    let ths = `<th style="width:8%">ক্র:</th>`;
+    const colPct = Math.floor(92 / Math.max(1, noteColHeaders.length));
+    noteColHeaders.forEach(h => {
+      ths += `<th style="width:${colPct}%">${escapeHtml(h)}</th>`;
+    });
+
+    let trs = "";
+    noteGridRows.forEach((r, idx) => {
+      const hasContent = r.some(c => c.replace(/<[^>]*>/g, "").replace(/\u200B/g, "").trim() !== "");
+      if(!hasContent && idx >= 4) return;
+      let tds = `<td class="num-col">${idx + 1}</td>`;
+      r.forEach(cellHtml => {
+        const cleanHtml = cellHtml.replace(/\u200B/g, "");
+        tds += `<td>${cleanHtml}</td>`;
+      });
+      trs += `<tr>${tds}</tr>`;
+    });
+
+    let imgsHtml = "";
+    if(currentNoteImages.length){
+      imgsHtml = `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">` +
+        currentNoteImages.map(src => `<img src="${src}" style="max-width:160px;max-height:130px;border:1px solid #94a3b8;border-radius:4px" />`).join("") +
+        `</div>`;
+    }
+
+    docWrap.innerHTML = `
+      <div class="pdf-doc-header">
+        <h3 class="pdf-doc-title">${escapeHtml(title)}</h3>
+        <div class="pdf-doc-sub">${escapeHtml(nowStr)}</div>
+      </div>
+      <table class="pdf-clean-table">
+        <thead><tr>${ths}</tr></thead>
+        <tbody>${trs || `<tr><td colspan="${noteColHeaders.length + 1}" class="num-col">কোনো নোট নেই</td></tr>`}</tbody>
+      </table>
+      ${imgsHtml}
+    `;
+    return docWrap;
+  }
+
+  if(currentViewName === "age"){
+    const ageVal = document.getElementById("ageYearsMonthsDays").textContent;
+    const wkVal = document.getElementById("ageBirthWeekday").textContent;
+    const daysVal = document.getElementById("ageTotalDays").textContent;
+    docWrap.innerHTML = `
+      <div class="pdf-doc-header">
+        <h3 class="pdf-doc-title">বয়স ক্যালকুলেটর</h3>
+        <div class="pdf-doc-sub">${escapeHtml(nowStr)}</div>
+      </div>
+      <table class="pdf-clean-table">
+        <tbody>
+          <tr><td style="width:35%;font-weight:900">বর্তমান বয়স</td><td>${escapeHtml(ageVal)}</td></tr>
+          <tr><td style="font-weight:900">জন্মের দিন (বার)</td><td>${escapeHtml(wkVal)}</td></tr>
+          <tr><td style="font-weight:900">মোট দিন</td><td>${escapeHtml(daysVal)}</td></tr>
+        </tbody>
+      </table>
+    `;
+    return docWrap;
+  }
+
+  const activeSection = document.getElementById("view-" + currentViewName);
+  if(!activeSection) return null;
+  const clone = activeSection.cloneNode(true);
+  clone.classList.remove("hidden");
+  clone.querySelectorAll(".no-print, button, input, select").forEach(el => el.remove());
+  docWrap.appendChild(clone);
+  return docWrap;
 }
 
 function getCurrentPdfFilename(){
@@ -883,13 +955,13 @@ function closePdfPreview(){
 }
 
 async function generatePdfBlob(){
-  const targetEl = document.getElementById("pdfPreviewContent") || buildCleanSnapshotForExport();
+  const targetEl = document.querySelector("#pdfPreviewContent .pdf-clean-doc") || buildCleanSnapshotForExport();
   if(!targetEl || typeof html2pdf === "undefined") return null;
   const opt = {
     margin: 6,
     filename: getCurrentPdfFilename(),
     image: { type: "jpeg", quality: 0.98 },
-    html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
+    html2canvas: { scale: 2.5, useCORS: true, scrollX: 0, scrollY: 0, windowWidth: 820 },
     jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
   };
   return await html2pdf().set(opt).from(targetEl).outputPdf("blob");
