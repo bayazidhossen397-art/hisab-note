@@ -69,26 +69,54 @@
   }
 
   /* Home */
-  .home-wrap{position:relative;overflow:hidden;min-height:380px;display:flex;flex-direction:column;justify-content:center}
+  .home-wrap{
+    position:relative;overflow:hidden;min-height:430px;
+    display:flex;flex-direction:column;justify-content:space-between;padding:18px 14px;
+  }
   .watermark-layer{
-    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    pointer-events:none;z-index:0;opacity:0.09;user-select:none;text-align:center;padding:16px;
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    pointer-events:none;z-index:0;user-select:none;padding:12px;
   }
-  .watermark-layer img{max-width:75%;max-height:75%;object-fit:contain}
-  .watermark-name{
-    font-size:30px;font-weight:900;color:#0f172a;letter-spacing:0.5px;
-    transform:rotate(-14deg);line-height:1.3;
+  .diagonal-watermark-text{
+    font-size:28px;font-weight:900;letter-spacing:0.6px;
+    transform:rotate(-20deg);white-space:nowrap;
+    background:linear-gradient(90deg, rgba(168,85,247,0.22), rgba(236,72,153,0.22), rgba(245,158,11,0.22), rgba(16,185,129,0.22));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
   }
-  .home-content{position:relative;z-index:1}
-  .home-title{text-align:center;margin:0 0 20px;font-size:24px;font-weight:800}
+  .home-content{position:relative;z-index:1;width:100%}
+  .home-header{text-align:center;margin-bottom:18px}
+  .home-title{text-align:center;margin:0 0 8px;font-size:24px;font-weight:800}
+  .creator-badge{
+    display:inline-block;
+    padding:4px 14px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:800;
+    color:#ffffff;
+    background:linear-gradient(90deg, #f59e0b, #ec4899, #3b82f6);
+    box-shadow:0 4px 12px rgba(59,130,246,0.22);
+  }
   .menu-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:10px}
   .menu-btn{
-    padding:18px 14px;border-radius:12px;background:#f8fafc;border:1.5px solid #cbd5e1;
+    padding:18px 14px;border-radius:12px;background:rgba(248,250,252,0.88);border:1.5px solid #cbd5e1;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--text);
   }
   .menu-btn:hover{border-color:var(--primary);background:#eff6ff}
   .menu-icon{font-size:24px}
   .menu-label{font-size:16px;font-weight:800}
+  .home-footer{
+    position:relative;z-index:1;text-align:center;margin-top:18px;padding-top:6px;
+  }
+  .footer-signature{
+    font-size:18px;font-style:italic;font-weight:800;
+    background:linear-gradient(90deg, #7c3aed, #db2777, #059669);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    display:inline-block;
+  }
 
   .toolbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between;margin-bottom:10px}
   .toolbar-left, .toolbar-right{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -401,7 +429,10 @@
   <section id="view-home" class="card home-wrap">
     <div class="watermark-layer" id="watermarkBox"></div>
     <div class="home-content">
-      <h1 class="home-title">হিসাব নোট</h1>
+      <div class="home-header">
+        <h1 class="home-title">হিসাব নোট</h1>
+        <div class="creator-badge">Created by MD. Bayazid Hossen</div>
+      </div>
       <div class="menu-grid">
         <button class="menu-btn" onclick="newMarket()">
           <span class="menu-icon">🛒</span>
@@ -420,6 +451,9 @@
           <span class="menu-label">বয়স ক্যালকুলেটর</span>
         </button>
       </div>
+    </div>
+    <div class="home-footer">
+      <span class="footer-signature">MD. Bayazid Hossen</span>
     </div>
   </section>
 
@@ -611,13 +645,6 @@
 const MARKET_KEY = "hisab_markets_v16";
 const NOTE_KEY = "hisab_notes_v16";
 
-const WATERMARK_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="230" viewBox="0 0 440 230">
-  <rect x="10" y="10" width="420" height="210" rx="24" fill="none" stroke="#1e293b" stroke-width="3" stroke-dasharray="10 8"/>
-  <text x="220" y="96" text-anchor="middle" font-size="34" font-weight="bold" fill="#1e293b" font-family="sans-serif">হিসাব নোট</text>
-  <text x="220" y="148" text-anchor="middle" font-size="24" font-weight="bold" fill="#0f172a" font-family="sans-serif">MD.Bayazid Hossen</text>
-</svg>`);
-
 const WEEKDAYS_BN = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
 const MONTHS_BN = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
 
@@ -728,8 +755,7 @@ let activeMarkEl = null;
 
 function initApp(){
   document.getElementById("watermarkBox").innerHTML = `
-    <img src="${WATERMARK_SVG}" alt="Watermark" />
-    <div class="watermark-name">MD.Bayazid Hossen</div>
+    <div class="diagonal-watermark-text">MD. Bayazid Hossen</div>
   `;
   initAgeDropdowns();
   initDefaultNoteGrid();
