@@ -107,15 +107,21 @@
   .menu-icon{font-size:24px}
   .menu-label{font-size:16px;font-weight:800}
   .home-footer{
-    position:relative;z-index:1;text-align:center;margin-top:18px;padding-top:6px;
+    position:relative;z-index:1;text-align:center;margin-top:22px;padding-top:8px;
   }
-  .footer-signature{
-    font-size:18px;font-style:italic;font-weight:800;
+  .home-signature{
+    font-family:"Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive;
+    font-size:26px;
+    font-style:italic;
+    font-weight:700;
+    letter-spacing:0.6px;
     background:linear-gradient(90deg, #7c3aed, #db2777, #059669);
     -webkit-background-clip:text;
     background-clip:text;
     color:transparent;
     display:inline-block;
+    border-bottom:1.5px solid rgba(124,58,237,0.35);
+    padding:0 14px 2px;
   }
 
   .toolbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between;margin-bottom:10px}
@@ -257,12 +263,12 @@
     border:1.5px solid #cbd5e1;
     border-radius:8px;
     background:#ffffff;
-    min-height:360px;
+    min-height:320px;
     padding:14px;
   }
   .white-note-editor{
     width:100%;
-    min-height:330px;
+    min-height:290px;
     outline:none;
     font-size:16px;
     line-height:1.75;
@@ -327,11 +333,48 @@
   .note-cell-edit:focus{background:#fefce8}
 
   .attach-preview{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-  .attach-item{position:relative;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;background:#f8fafc}
-  .attach-item img{display:block;max-width:160px;max-height:130px;object-fit:cover}
+  .attach-item{
+    position:relative;border:1.5px solid #cbd5e1;border-radius:10px;overflow:hidden;
+    background:#f8fafc;cursor:pointer;
+  }
+  .attach-item img{
+    display:block;width:140px;height:110px;object-fit:cover;
+  }
+  .attach-zoom-hint{
+    position:absolute;bottom:4px;left:4px;background:rgba(15,23,42,0.72);
+    color:#fff;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:6px;
+  }
   .attach-del{
-    position:absolute;top:4px;right:4px;background:rgba(220,38,38,0.9);color:#fff;
+    position:absolute;top:4px;right:4px;background:rgba(220,38,38,0.92);color:#fff;
     border-radius:999px;width:22px;height:22px;padding:0;justify-content:center;font-size:12px;
+    z-index:2;
+  }
+
+  /* Fullscreen Zoomable Photo Lightbox */
+  .photo-lightbox{
+    position:fixed;inset:0;background:rgba(2,6,23,0.96);z-index:1200;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:12px;overflow:hidden;touch-action:none;
+  }
+  .photo-lightbox-top{
+    position:fixed;top:10px;right:10px;left:10px;
+    display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;z-index:1202;
+  }
+  .photo-lightbox-stage{
+    width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .photo-lightbox-stage img{
+    max-width:94vw;max-height:82vh;object-fit:contain;border-radius:8px;
+    box-shadow:0 12px 32px rgba(0,0,0,0.65);
+    transform-origin:center center;
+    transition:transform 0.12s ease-out;
+    user-select:none;-webkit-user-drag:none;
+  }
+  .photo-lightbox-bottom{
+    position:fixed;bottom:12px;left:50%;transform:translateX(-50%);
+    display:flex;gap:8px;align-items:center;z-index:1202;
+    background:rgba(15,23,42,0.82);padding:6px 10px;border-radius:10px;
   }
 
   /* Saved & Age Calculator */
@@ -470,7 +513,7 @@
       </div>
     </div>
     <div class="home-footer">
-      <span class="footer-signature">MD. Bayazid Hossen</span>
+      <span class="home-signature">MD. Bayazid Hossen</span>
     </div>
   </section>
 
@@ -529,8 +572,8 @@
       <div class="toolbar-right no-print">
         <button type="button" id="toggleMarginBtn" class="btn-purple btn-sm" onclick="toggleNoteMarginMode()">📏 মার্জিন / ছক টানুন</button>
         <label class="btn-ghost btn-sm" style="cursor:pointer">
-          🖼️ ছবি
-          <input type="file" id="noteImageInput" accept="image/*" multiple style="display:none" onchange="handleNoteImages(event)" />
+          🖼️ পিক যুক্ত করুন
+          <input type="file" id="notePhotoInput" accept="image/*" multiple style="display:none" onchange="handleNotePhotos(event)" />
         </label>
         <button class="btn-success btn-sm" onclick="saveNote()">💾 সেভ</button>
         <button class="btn-dark btn-sm" onclick="printFullPage()">🖨️ প্রিন্ট</button>
@@ -538,7 +581,7 @@
       </div>
     </div>
 
-    <!-- Margin / Grid controls (Only shown when margin mode is ON) -->
+    <!-- Margin / Grid controls -->
     <div id="noteGridControls" class="toolbar no-print hidden" style="background:#f8fafc;padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1">
       <div class="toolbar-left">
         <span style="font-size:12.5px;font-weight:800;color:#334155">📏 ছক ও মার্জিন:</span>
@@ -550,7 +593,7 @@
       </div>
     </div>
 
-    <!-- Color & Highlight Toolbar (Works for both White Page and Margin Grid) -->
+    <!-- Color & Highlight Toolbar -->
     <div class="color-bar no-print" onmousedown="saveEditorSelection()">
       <span style="font-size:12.5px;color:var(--muted);font-weight:700">রং:</span>
       <button type="button" class="color-dot" style="background:#0f172a" onclick="applyColorToSelection('#0f172a')" title="কালো"></button>
@@ -565,12 +608,12 @@
       <button type="button" class="btn-ghost btn-sm" onclick="applyBoldToSelection()"><b>B</b></button>
     </div>
 
-    <!-- Plain White Page Editor (Default when opening New Note) -->
+    <!-- Plain White Page Editor -->
     <div id="whiteNoteWrap" class="white-note-wrap">
       <div id="whiteNoteEditor" class="white-note-editor" contenteditable="true" oninput="handleNoteInput()" onclick="handleNoteClick()" onmouseup="saveEditorSelection()" onkeyup="saveEditorSelection()"></div>
     </div>
 
-    <!-- Margin / Grid Sheet (Hidden until user clicks Margin button) -->
+    <!-- Margin / Grid Sheet -->
     <div id="noteSheetWrap" class="note-sheet-wrap hidden">
       <table id="noteTable" class="note-table">
         <thead id="noteHead"></thead>
@@ -578,7 +621,7 @@
       </table>
     </div>
 
-    <div id="noteAttachments" class="attach-preview"></div>
+    <div id="notePhotos" class="attach-preview"></div>
   </section>
 
   <!-- SAVED VIEW -->
@@ -592,8 +635,6 @@
           <option value="note">শুধু নোট</option>
         </select>
         <input type="text" id="savedSearch" oninput="renderSavedList()" placeholder="খুঁজুন..." style="width:140px" />
-        <button class="btn-dark btn-sm" onclick="printFullPage()">🖨️ প্রিন্ট</button>
-        <button class="btn-pdf btn-sm" onclick="openPdfPreview()">📄 PDF</button>
       </div>
     </div>
     <div id="savedList" class="saved-grid"></div>
@@ -655,6 +696,27 @@
   </section>
 </div>
 
+<!-- Fullscreen Zoomable Photo Lightbox -->
+<div id="photoLightbox" class="photo-lightbox hidden" onclick="closePhotoLightbox(event)">
+  <div class="photo-lightbox-top" onclick="event.stopPropagation()">
+    <span id="lightboxCounter" style="color:#fff;font-size:13px;font-weight:800;background:rgba(15,23,42,0.8);padding:6px 12px;border-radius:8px"></span>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button type="button" class="btn-ghost btn-sm" onclick="stepLightbox(-1)">◀ আগের পিক</button>
+      <button type="button" class="btn-ghost btn-sm" onclick="stepLightbox(1)">পরের পিক ▶</button>
+      <button type="button" class="btn-danger btn-sm" onclick="closePhotoLightbox()">✕ বন্ধ</button>
+    </div>
+  </div>
+
+  <div id="lightboxStage" class="photo-lightbox-stage" onclick="event.stopPropagation()"></div>
+
+  <div class="photo-lightbox-bottom" onclick="event.stopPropagation()">
+    <button type="button" class="btn-primary btn-sm" onclick="adjustZoom(-0.35)">🔍-</button>
+    <span id="zoomPercentLabel" style="color:#fff;font-size:12.5px;font-weight:800;min-width:46px;text-align:center">100%</span>
+    <button type="button" class="btn-primary btn-sm" onclick="adjustZoom(0.35)">🔍+</button>
+    <button type="button" class="btn-ghost btn-sm" onclick="resetZoom()">রিসেট</button>
+  </div>
+</div>
+
 <!-- Hidden Print Container -->
 <div id="printOnlyArea"></div>
 
@@ -674,7 +736,9 @@
 
 <script>
 const MARKET_KEY = "hisab_markets_v16";
-const NOTE_KEY = "hisab_notes_v16";
+const NOTE_KEY = "hisab_notes_v18";
+const DB_NAME = "HisabNotePhotosDB_v1";
+const DB_STORE = "photo_items";
 
 const WEEKDAYS_BN = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
 const MONTHS_BN = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
@@ -775,7 +839,18 @@ const UNIT_OPTIONS = ["কেজি", "গ্রাম", "১০০ গ্রা
 let currentViewName = "home";
 let currentMarketId = null;
 let currentNoteId = null;
-let currentNoteImages = [];
+let currentNotePhotos = [];
+let lightboxIndex = 0;
+
+// Zoom & Pan state for Lightbox
+let zoomScale = 1;
+let panX = 0;
+let panY = 0;
+let isDraggingPhoto = false;
+let dragStartX = 0;
+let dragStartY = 0;
+let pinchStartDist = 0;
+let pinchStartScale = 1;
 
 let noteMarginMode = false;
 let noteColHeaders = ["কলাম 1", "কলাম 2"];
@@ -784,6 +859,55 @@ let noteGridRows = [];
 let savedSelectionRange = null;
 let highlightActive = false;
 let activeMarkEl = null;
+let photoDbInstance = null;
+
+function openPhotoDb(){
+  return new Promise((resolve, reject) => {
+    if(photoDbInstance) return resolve(photoDbInstance);
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if(!db.objectStoreNames.contains(DB_STORE)){
+        db.createObjectStore(DB_STORE, { keyPath: "id" });
+      }
+    };
+    req.onsuccess = (e) => {
+      photoDbInstance = e.target.result;
+      resolve(photoDbInstance);
+    };
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function putPhotoToDb(item){
+  const db = await openPhotoDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(DB_STORE, "readwrite");
+    tx.objectStore(DB_STORE).put(item);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function getPhotoFromDb(id){
+  const db = await openPhotoDb();
+  return new Promise((resolve) => {
+    const tx = db.transaction(DB_STORE, "readonly");
+    const req = tx.objectStore(DB_STORE).get(id);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => resolve(null);
+  });
+}
+
+async function deletePhotoFromDb(id){
+  const db = await openPhotoDb();
+  return new Promise((resolve) => {
+    const tx = db.transaction(DB_STORE, "readwrite");
+    tx.objectStore(DB_STORE).delete(id);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => resolve(false);
+  });
+}
 
 function initApp(){
   document.getElementById("watermarkBox").innerHTML = `
@@ -833,7 +957,7 @@ function showView(name){
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
-// ---------- PRINT FIX (Works in both Browser & Android WebView/APK) ----------
+// ---------- PRINT FIX ----------
 function triggerSystemPrint(){
   const snap = buildCleanSnapshotForExport();
   if(!snap) return;
@@ -855,8 +979,6 @@ function printFullPage(){
   printArea.innerHTML = "";
   printArea.appendChild(snap.cloneNode(true));
 
-  // If running inside a standard browser, window.print() opens print dialog.
-  // If inside Android WebView where window.print() is blocked/ignored, also open preview with Print/Share options.
   const isAndroidWebView = /wv|Android.*Version\/[\d.]+/i.test(navigator.userAgent);
   if(isAndroidWebView){
     openPdfPreview();
@@ -953,9 +1075,10 @@ function buildCleanSnapshotForExport(){
   if(currentViewName === "note"){
     const title = document.getElementById("noteTitle").value.trim() || "নোট";
     let imgsHtml = "";
-    if(currentNoteImages.length){
+    const validPhotos = currentNotePhotos.filter(p => p && p.dataUrl);
+    if(validPhotos.length){
       imgsHtml = `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">` +
-        currentNoteImages.map(src => `<img src="${src}" style="max-width:160px;max-height:130px;border:1px solid #94a3b8;border-radius:4px" />`).join("") +
+        validPhotos.map(p => `<img src="${p.dataUrl}" style="max-width:160px;max-height:130px;border:1px solid #94a3b8;border-radius:4px" />`).join("") +
         `</div>`;
     }
 
@@ -1027,39 +1150,6 @@ function buildCleanSnapshotForExport(){
     return docWrap;
   }
 
-  if(currentViewName === "saved"){
-    const markets = getStorage(MARKET_KEY).map(m => ({...m, _type:"market"}));
-    const notes = getStorage(NOTE_KEY).map(n => ({...n, _type:"note"}));
-    const all = markets.concat(notes);
-    let rows = all.map((item, i) => `
-      <tr>
-        <td class="num-col" style="width:8%">${i + 1}</td>
-        <td style="width:22%">${item._type === "market" ? "বাজারের হিসাব" : "নোট"}</td>
-        <td style="width:45%">${escapeHtml(item.title || "নামহীন")}</td>
-        <td style="width:25%">${escapeHtml(item.updatedAt || item.createdAt || "")}</td>
-      </tr>
-    `).join("");
-
-    docWrap.innerHTML = `
-      <div class="pdf-doc-header">
-        <h3 class="pdf-doc-title">সেভ করা ফাইলসমূহ</h3>
-        <div class="pdf-doc-sub">${escapeHtml(nowStr)}</div>
-      </div>
-      <table class="pdf-clean-table">
-        <thead>
-          <tr>
-            <th style="width:8%">ক্র:</th>
-            <th style="width:22%">ধরন</th>
-            <th style="width:45%">শিরোনাম</th>
-            <th style="width:25%">তারিখ</th>
-          </tr>
-        </thead>
-        <tbody>${rows || `<tr><td colspan="4" class="num-col">কোনো ফাইল নেই</td></tr>`}</tbody>
-      </table>
-    `;
-    return docWrap;
-  }
-
   return null;
 }
 
@@ -1071,8 +1161,6 @@ function getCurrentPdfFilename(){
     rawTitle = document.getElementById("noteTitle").value.trim() || "Note_Sheet";
   } else if(currentViewName === "age"){
     rawTitle = "Boyos_Calculator";
-  } else if(currentViewName === "saved"){
-    rawTitle = "Saved_Files";
   }
   return rawTitle.replace(/[\\/:*?"<>|]/g, "_") + ".pdf";
 }
@@ -1693,7 +1781,7 @@ function clearHighlightOnSelection(){
   }
 }
 
-function newNote(existingData = null){
+async function newNote(existingData = null){
   currentNoteId = existingData ? existingData.id : null;
   document.getElementById("noteTitle").value = existingData ? existingData.title : "";
 
@@ -1713,45 +1801,204 @@ function newNote(existingData = null){
   }
   renderNoteGrid();
 
-  // Default to white page when opening new note; open in margin mode only if saved with margin mode
   const shouldStartMargin = Boolean(existingData && existingData.isMarginMode);
   setNoteMarginMode(shouldStartMargin);
 
-  currentNoteImages = existingData && Array.isArray(existingData.images) ? [...existingData.images] : [];
-  renderNoteAttachments();
+  currentNotePhotos = [];
+  if(existingData){
+    if(Array.isArray(existingData.photoRefs) && existingData.photoRefs.length){
+      for(const ref of existingData.photoRefs){
+        const dbItem = await getPhotoFromDb(ref.id);
+        if(dbItem && dbItem.dataUrl){
+          currentNotePhotos.push(dbItem);
+        } else if(ref.dataUrl){
+          currentNotePhotos.push(ref);
+        }
+      }
+    } else if(Array.isArray(existingData.images) && existingData.images.length){
+      existingData.images.forEach((src, i) => {
+        if(typeof src === "string" && !src.startsWith("data:video")){
+          currentNotePhotos.push({
+            id: "leg_pic_" + Date.now() + "_" + i,
+            dataUrl: src
+          });
+        }
+      });
+    }
+  }
+  renderNotePhotos();
   showView("note");
 }
 
-function handleNoteImages(event){
-  const files = Array.from(event.target.files || []);
-  files.forEach(file=>{
+function compressPhotoFile(file, maxDim = 1400, quality = 0.85){
+  return new Promise((resolve) => {
     const reader = new FileReader();
-    reader.onload = e=>{
-      currentNoteImages.push(e.target.result);
-      renderNoteAttachments();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width;
+        let h = img.height;
+        if(w > maxDim || h > maxDim){
+          if(w > h){
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = () => resolve(e.target.result);
+      img.src = e.target.result;
     };
     reader.readAsDataURL(file);
   });
+}
+
+async function handleNotePhotos(event){
+  const files = Array.from(event.target.files || []).filter(f => f.type.startsWith("image/") || /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name));
+  for(const file of files){
+    const id = "pic_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    const dataUrl = await compressPhotoFile(file);
+    currentNotePhotos.push({ id, dataUrl });
+    renderNotePhotos();
+  }
   event.target.value = "";
 }
 
-function renderNoteAttachments(){
-  const box = document.getElementById("noteAttachments");
+function renderNotePhotos(){
+  const box = document.getElementById("notePhotos");
   box.innerHTML = "";
-  currentNoteImages.forEach((src, i)=>{
+  currentNotePhotos.forEach((p, i)=>{
     const div = document.createElement("div");
     div.className = "attach-item";
-    div.innerHTML = `<img src="${src}" alt="Attachment" /><button type="button" class="attach-del" onclick="removeNoteImage(${i})">✕</button>`;
+    div.onclick = () => openPhotoLightbox(i);
+    div.innerHTML = `
+      <img src="${p.dataUrl}" alt="পিক ${i + 1}" />
+      <span class="attach-zoom-hint">🔍 জুম</span>
+      <button type="button" class="attach-del" onclick="event.stopPropagation();removeNotePhoto(${i})">✕</button>
+    `;
     box.appendChild(div);
   });
 }
 
-function removeNoteImage(i){
-  currentNoteImages.splice(i, 1);
-  renderNoteAttachments();
+async function removeNotePhoto(i){
+  const removed = currentNotePhotos[i];
+  currentNotePhotos.splice(i, 1);
+  if(removed && removed.id){
+    await deletePhotoFromDb(removed.id);
+  }
+  renderNotePhotos();
 }
 
-function saveNote(){
+// ---------- ZOOMABLE PHOTO LIGHTBOX ----------
+function applyPhotoTransform(){
+  const img = document.querySelector("#lightboxStage img");
+  if(!img) return;
+  img.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
+  document.getElementById("zoomPercentLabel").textContent = Math.round(zoomScale * 100) + "%";
+}
+
+function resetZoom(){
+  zoomScale = 1;
+  panX = 0;
+  panY = 0;
+  applyPhotoTransform();
+}
+
+function adjustZoom(delta){
+  zoomScale = Math.max(1, Math.min(5, Number((zoomScale + delta).toFixed(2))));
+  if(zoomScale === 1){
+    panX = 0;
+    panY = 0;
+  }
+  applyPhotoTransform();
+}
+
+function openPhotoLightbox(index){
+  if(!currentNotePhotos.length) return;
+  lightboxIndex = Math.max(0, Math.min(index, currentNotePhotos.length - 1));
+  renderLightboxPhoto();
+  document.getElementById("photoLightbox").classList.remove("hidden");
+}
+
+function renderLightboxPhoto(){
+  const item = currentNotePhotos[lightboxIndex];
+  if(!item) return;
+  zoomScale = 1;
+  panX = 0;
+  panY = 0;
+
+  const stage = document.getElementById("lightboxStage");
+  document.getElementById("lightboxCounter").textContent = `পিক ${lightboxIndex + 1} / ${currentNotePhotos.length}`;
+  stage.innerHTML = `<img src="${item.dataUrl}" alt="বড় পিক" />`;
+  applyPhotoTransform();
+
+  const img = stage.querySelector("img");
+  img.addEventListener("dblclick", () => {
+    if(zoomScale > 1) resetZoom();
+    else { zoomScale = 2.2; applyPhotoTransform(); }
+  });
+
+  img.addEventListener("pointerdown", (e) => {
+    if(zoomScale <= 1) return;
+    isDraggingPhoto = true;
+    dragStartX = e.clientX - panX;
+    dragStartY = e.clientY - panY;
+    img.setPointerCapture(e.pointerId);
+  });
+
+  img.addEventListener("pointermove", (e) => {
+    if(!isDraggingPhoto) return;
+    panX = e.clientX - dragStartX;
+    panY = e.clientY - dragStartY;
+    applyPhotoTransform();
+  });
+
+  img.addEventListener("pointerup", () => { isDraggingPhoto = false; });
+  img.addEventListener("pointercancel", () => { isDraggingPhoto = false; });
+
+  stage.addEventListener("touchstart", (e) => {
+    if(e.touches.length === 2){
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      pinchStartDist = Math.hypot(dx, dy);
+      pinchStartScale = zoomScale;
+    }
+  }, {passive: true});
+
+  stage.addEventListener("touchmove", (e) => {
+    if(e.touches.length === 2 && pinchStartDist > 0){
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      zoomScale = Math.max(1, Math.min(5, Number((pinchStartScale * (dist / pinchStartDist)).toFixed(2))));
+      if(zoomScale === 1){ panX = 0; panY = 0; }
+      applyPhotoTransform();
+    }
+  }, {passive: true});
+}
+
+function stepLightbox(delta){
+  if(!currentNotePhotos.length) return;
+  lightboxIndex = (lightboxIndex + delta + currentNotePhotos.length) % currentNotePhotos.length;
+  renderLightboxPhoto();
+}
+
+function closePhotoLightbox(e){
+  if(e && e.target && e.target.id !== "photoLightbox") return;
+  document.getElementById("lightboxStage").innerHTML = "";
+  document.getElementById("photoLightbox").classList.add("hidden");
+  resetZoom();
+}
+
+async function saveNote(){
   syncNoteGridFromDom();
   const title = document.getElementById("noteTitle").value.trim() || "নামহীন নোট";
   const whiteHtml = document.getElementById("whiteNoteEditor").innerHTML.replace(/\u200B/g, "").trim();
@@ -1761,9 +2008,20 @@ function saveNote(){
   const gridPlain = document.getElementById("noteBody").innerText.replace(/\u200B/g, "").trim();
   const combinedPlain = (whitePlain + " " + gridPlain).trim();
 
-  if(!combinedPlain && currentNoteImages.length === 0){
-    alert("নোটের কিছু লেখা বা ছবি যুক্ত করুন।");
+  if(!combinedPlain && currentNotePhotos.length === 0){
+    alert("নোটের কিছু লেখা বা পিক যুক্ত করুন।");
     return;
+  }
+
+  const photoRefs = [];
+  for(const p of currentNotePhotos){
+    try {
+      await putPhotoToDb(p);
+      photoRefs.push({ id: p.id });
+    } catch(err){
+      alert("পিক সেভ করতে সমস্যা হয়েছে।");
+      return;
+    }
   }
 
   const list = getStorage(NOTE_KEY);
@@ -1777,7 +2035,7 @@ function saveNote(){
     noteColWidths,
     noteGridRows: cleanedRows,
     plainText: combinedPlain,
-    images: currentNoteImages,
+    photoRefs,
     updatedAt: now
   };
 
@@ -1822,12 +2080,13 @@ function renderSavedList(){
     const div = document.createElement("div");
     const isMarket = item._type === "market";
     const isCurrentOpen = (isMarket && item.id === currentMarketId) || (!isMarket && item.id === currentNoteId);
+    const picCount = (!isMarket && Array.isArray(item.photoRefs)) ? item.photoRefs.length : 0;
     div.className = "saved-card" + (isCurrentOpen ? " active-saved-file" : "");
     div.innerHTML = `
       <div>
         <span class="badge ${isMarket ? "badge-market" : "badge-note"}">${isMarket ? "🛒 বাজারের হিসাব" : "📝 নোট"}</span>
         <div class="saved-title">${escapeHtml(item.title)}</div>
-        <div class="saved-meta">${isMarket ? `সর্বমোট: <b>${escapeHtml(item.grandTotal || "0.00")} ৳</b> • ` : ""}${escapeHtml(item.updatedAt || item.createdAt || "")}</div>
+        <div class="saved-meta">${isMarket ? `সর্বমোট: <b>${escapeHtml(item.grandTotal || "0.00")} ৳</b> • ` : (picCount ? `🖼️ ${picCount}টি পিক • ` : "")}${escapeHtml(item.updatedAt || item.createdAt || "")}</div>
       </div>
       <div style="display:flex;gap:8px">
         <button class="btn-primary btn-sm" onclick="openSavedItem('${item._type}','${item.id}')">খুলুন</button>
@@ -1848,12 +2107,18 @@ function openSavedItem(type, id){
   }
 }
 
-function deleteSavedItem(type, id){
+async function deleteSavedItem(type, id){
   if(!confirm("আপনি কি এই ফাইলটি মুছে ফেলতে চান?")) return;
   if(type === "market"){
     if(currentMarketId === id) currentMarketId = null;
     setStorage(MARKET_KEY, getStorage(MARKET_KEY).filter(x => x.id !== id));
   } else {
+    const target = getStorage(NOTE_KEY).find(x => x.id === id);
+    if(target && Array.isArray(target.photoRefs)){
+      for(const ref of target.photoRefs){
+        if(ref.id) await deletePhotoFromDb(ref.id);
+      }
+    }
     if(currentNoteId === id) currentNoteId = null;
     setStorage(NOTE_KEY, getStorage(NOTE_KEY).filter(x => x.id !== id));
   }
