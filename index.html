@@ -450,7 +450,8 @@
   .hidden{display:none !important}
 
   #printOnlyArea{
-    display:none;
+    display:none !important;
+    visibility:hidden !important;
   }
 
   @page{
@@ -465,6 +466,7 @@
     }
     #printOnlyArea{
       display:block !important;
+      visibility:visible !important;
       position:static !important;
       width:100% !important;
       background:#ffffff !important;
@@ -720,7 +722,7 @@
 </div>
 
 <!-- Hidden Print Container -->
-<div id="printOnlyArea"></div>
+<div id="printOnlyArea" aria-hidden="true"></div>
 
 <!-- PDF PREVIEW & SHARE MODAL -->
 <div id="pdfModal" class="pdf-modal hidden">
@@ -991,10 +993,11 @@ function triggerSystemPrint(){
     if(modal && modal.classList.contains("hidden")){
       printArea.innerHTML = "";
     }
-  }, 600);
+  }, 500);
 }
 
 function printFullPage(){
+  clearPrintArtifacts();
   const snap = buildCleanSnapshotForExport();
   if(!snap) return;
 
@@ -1002,26 +1005,13 @@ function printFullPage(){
   printArea.innerHTML = "";
   printArea.appendChild(snap.cloneNode(true));
 
-  const isAndroidWebView = /wv|Android.*Version\/[\d.]+/i.test(navigator.userAgent);
-  if(isAndroidWebView){
-    openPdfPreview();
-    setTimeout(() => {
-      try { window.print(); } catch(e){}
-    }, 250);
-  } else {
-    try {
-      window.focus();
-      window.print();
-    } catch(e){
-      openPdfPreview();
-    }
-    setTimeout(() => {
-      const modal = document.getElementById("pdfModal");
-      if(modal && modal.classList.contains("hidden")){
-        printArea.innerHTML = "";
-      }
-    }, 600);
-  }
+  try {
+    window.focus();
+    window.print();
+  } catch(e){}
+  setTimeout(() => {
+    clearPrintArtifacts();
+  }, 500);
 }
 
 function buildCleanSnapshotForExport(){
@@ -1265,6 +1255,7 @@ async function shareCurrentPdf(){
 
 // ---------- MARKET TABLE ----------
 function newMarket(existingData = null){
+  clearPrintArtifacts();
   currentMarketId = existingData ? existingData.id : null;
   document.getElementById("marketTitle").value = existingData ? existingData.title : "";
 
@@ -1490,6 +1481,7 @@ function saveMarket(){
 
 // ---------- NOTE: WHITE PAGE & MARGIN GRID ----------
 function setNoteMarginMode(isMargin){
+  clearPrintArtifacts();
   noteMarginMode = Boolean(isMargin);
   const btn = document.getElementById("toggleMarginBtn");
   const gridControls = document.getElementById("noteGridControls");
