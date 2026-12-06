@@ -247,12 +247,38 @@
     word-break:break-word;
   }
 
-  /* Note Sheet */
+  /* Note Sheet & White Page */
   .color-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
   .color-dot{
     width:24px;height:24px;border-radius:50%;border:2px solid #fff;
     box-shadow:0 0 0 1px #94a3b8;cursor:pointer;padding:0;
   }
+  .white-note-wrap{
+    border:1.5px solid #cbd5e1;
+    border-radius:8px;
+    background:#ffffff;
+    min-height:360px;
+    padding:14px;
+  }
+  .white-note-editor{
+    width:100%;
+    min-height:330px;
+    outline:none;
+    font-size:16px;
+    line-height:1.75;
+    color:#0f172a;
+    word-break:break-word;
+    white-space:pre-wrap;
+  }
+  .white-note-editor:empty::before{
+    content:"এখানে সাদা পেজে আপনার ইচ্ছামতো লিখুন...";
+    color:#94a3b8;
+    pointer-events:none;
+  }
+  .white-note-editor mark.hl, .note-cell-edit mark.hl{
+    background:#fef08a;color:#0f172a;padding:1px 3px;border-radius:3px;
+  }
+
   .note-sheet-wrap{
     border:2px solid var(--col-border);
     border-radius:6px;
@@ -299,7 +325,6 @@
     min-height:36px;padding:5px 8px;outline:none;font-size:15px;line-height:24px;word-break:break-word;
   }
   .note-cell-edit:focus{background:#fefce8}
-  .note-cell-edit mark.hl{background:#fef08a;color:#0f172a;padding:1px 2px;border-radius:3px}
 
   .attach-preview{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
   .attach-item{position:relative;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;background:#f8fafc}
@@ -386,35 +411,27 @@
     margin:6mm;
   }
   @media print{
-    html, body{
+    body *{
+      visibility:hidden !important;
+    }
+    #printOnlyArea, #printOnlyArea *{
+      visibility:visible !important;
+    }
+    #printOnlyArea{
+      position:absolute !important;
+      left:0 !important;
+      top:0 !important;
       width:100% !important;
-      height:auto !important;
-      background:#fff !important;
-      margin:0 !important;
-      padding:0 !important;
-    }
-    .no-print, .nav-bar, .col-del, .col-resizer, .bought-check, .pdf-modal{
-      display:none !important;
-    }
-    .app{
-      max-width:100% !important;
-      width:100% !important;
-      margin:0 !important;
-      padding:0 !important;
-    }
-    .card{
-      box-shadow:none !important;
-      border:none !important;
+      background:#ffffff !important;
       padding:0 !important;
       margin:0 !important;
-      width:100% !important;
     }
   }
 </style>
 </head>
 <body>
 <div class="app">
-  <!-- Navigation Bar: Hidden on Home page, visible when inside any file/page -->
+  <!-- Navigation Bar -->
   <nav id="topNavBar" class="nav-bar no-print hidden">
     <div class="nav-links">
       <button id="nav-home" class="btn-ghost btn-sm" onclick="showView('home')">🏠 হোম</button>
@@ -425,7 +442,7 @@
     </div>
   </nav>
 
-  <!-- HOME (No top options bar) -->
+  <!-- HOME -->
   <section id="view-home" class="card home-wrap">
     <div class="watermark-layer" id="watermarkBox"></div>
     <div class="home-content">
@@ -510,6 +527,7 @@
         <input type="text" id="noteTitle" class="title-input" placeholder="নোটের শিরোনাম..." />
       </div>
       <div class="toolbar-right no-print">
+        <button type="button" id="toggleMarginBtn" class="btn-purple btn-sm" onclick="toggleNoteMarginMode()">📏 মার্জিন / ছক টানুন</button>
         <label class="btn-ghost btn-sm" style="cursor:pointer">
           🖼️ ছবি
           <input type="file" id="noteImageInput" accept="image/*" multiple style="display:none" onchange="handleNoteImages(event)" />
@@ -520,7 +538,8 @@
       </div>
     </div>
 
-    <div class="toolbar no-print" style="background:#f8fafc;padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1">
+    <!-- Margin / Grid controls (Only shown when margin mode is ON) -->
+    <div id="noteGridControls" class="toolbar no-print hidden" style="background:#f8fafc;padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1">
       <div class="toolbar-left">
         <span style="font-size:12.5px;font-weight:800;color:#334155">📏 ছক ও মার্জিন:</span>
         <button type="button" class="btn-primary btn-sm" onclick="addNoteColumn()">+ কলাম</button>
@@ -531,6 +550,7 @@
       </div>
     </div>
 
+    <!-- Color & Highlight Toolbar (Works for both White Page and Margin Grid) -->
     <div class="color-bar no-print" onmousedown="saveEditorSelection()">
       <span style="font-size:12.5px;color:var(--muted);font-weight:700">রং:</span>
       <button type="button" class="color-dot" style="background:#0f172a" onclick="applyColorToSelection('#0f172a')" title="কালো"></button>
@@ -545,12 +565,19 @@
       <button type="button" class="btn-ghost btn-sm" onclick="applyBoldToSelection()"><b>B</b></button>
     </div>
 
-    <div class="note-sheet-wrap">
+    <!-- Plain White Page Editor (Default when opening New Note) -->
+    <div id="whiteNoteWrap" class="white-note-wrap">
+      <div id="whiteNoteEditor" class="white-note-editor" contenteditable="true" oninput="handleNoteInput()" onclick="handleNoteClick()" onmouseup="saveEditorSelection()" onkeyup="saveEditorSelection()"></div>
+    </div>
+
+    <!-- Margin / Grid Sheet (Hidden until user clicks Margin button) -->
+    <div id="noteSheetWrap" class="note-sheet-wrap hidden">
       <table id="noteTable" class="note-table">
         <thead id="noteHead"></thead>
         <tbody id="noteBody"></tbody>
       </table>
     </div>
+
     <div id="noteAttachments" class="attach-preview"></div>
   </section>
 
@@ -628,11 +655,15 @@
   </section>
 </div>
 
+<!-- Hidden Print Container -->
+<div id="printOnlyArea"></div>
+
 <!-- PDF PREVIEW & SHARE MODAL -->
 <div id="pdfModal" class="pdf-modal hidden">
   <div class="pdf-modal-bar">
-    <div style="font-weight:800;font-size:14px">📄 PDF প্রিভিউ (সম্পূর্ণ পৃষ্ঠা)</div>
+    <div style="font-weight:800;font-size:14px">📄 প্রিন্ট ও PDF প্রিভিউ</div>
     <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn-dark btn-sm" onclick="triggerSystemPrint()">🖨️ প্রিন্ট</button>
       <button class="btn-primary btn-sm" onclick="shareCurrentPdf()">📤 শেয়ার করুন</button>
       <button class="btn-success btn-sm" onclick="downloadCurrentPdf()">⬇️ ডাউনলোড PDF</button>
       <button class="btn-danger btn-sm" onclick="closePdfPreview()">✕ বন্ধ করুন</button>
@@ -746,6 +777,7 @@ let currentMarketId = null;
 let currentNoteId = null;
 let currentNoteImages = [];
 
+let noteMarginMode = false;
 let noteColHeaders = ["কলাম 1", "কলাম 2"];
 let noteColWidths = [120, 260];
 let noteGridRows = [];
@@ -801,8 +833,44 @@ function showView(name){
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
+// ---------- PRINT FIX (Works in both Browser & Android WebView/APK) ----------
+function triggerSystemPrint(){
+  const snap = buildCleanSnapshotForExport();
+  if(!snap) return;
+  const printArea = document.getElementById("printOnlyArea");
+  printArea.innerHTML = "";
+  printArea.appendChild(snap.cloneNode(true));
+
+  try {
+    window.focus();
+    window.print();
+  } catch(e){}
+}
+
 function printFullPage(){
-  window.print();
+  const snap = buildCleanSnapshotForExport();
+  if(!snap) return;
+
+  const printArea = document.getElementById("printOnlyArea");
+  printArea.innerHTML = "";
+  printArea.appendChild(snap.cloneNode(true));
+
+  // If running inside a standard browser, window.print() opens print dialog.
+  // If inside Android WebView where window.print() is blocked/ignored, also open preview with Print/Share options.
+  const isAndroidWebView = /wv|Android.*Version\/[\d.]+/i.test(navigator.userAgent);
+  if(isAndroidWebView){
+    openPdfPreview();
+    setTimeout(() => {
+      try { window.print(); } catch(e){}
+    }, 250);
+  } else {
+    try {
+      window.focus();
+      window.print();
+    } catch(e){
+      openPdfPreview();
+    }
+  }
 }
 
 function buildCleanSnapshotForExport(){
@@ -883,8 +951,30 @@ function buildCleanSnapshotForExport(){
   }
 
   if(currentViewName === "note"){
+    const title = document.getElementById("noteTitle").value.trim() || "নোট";
+    let imgsHtml = "";
+    if(currentNoteImages.length){
+      imgsHtml = `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">` +
+        currentNoteImages.map(src => `<img src="${src}" style="max-width:160px;max-height:130px;border:1px solid #94a3b8;border-radius:4px" />`).join("") +
+        `</div>`;
+    }
+
+    if(!noteMarginMode){
+      const whiteHtml = document.getElementById("whiteNoteEditor").innerHTML.replace(/\u200B/g, "");
+      docWrap.innerHTML = `
+        <div class="pdf-doc-header">
+          <h3 class="pdf-doc-title">${escapeHtml(title)}</h3>
+          <div class="pdf-doc-sub">${escapeHtml(nowStr)}</div>
+        </div>
+        <div style="font-size:13px;line-height:1.75;color:#0f172a;white-space:pre-wrap;word-break:break-word;min-height:120px">
+          ${whiteHtml || '<span style="color:#64748b">কোনো লেখা নেই</span>'}
+        </div>
+        ${imgsHtml}
+      `;
+      return docWrap;
+    }
+
     syncNoteGridFromDom();
-    const title = document.getElementById("noteTitle").value.trim() || "নোট শিট";
     let ths = `<th style="width:8%">ক্র:</th>`;
     const colPct = Math.floor(92 / Math.max(1, noteColHeaders.length));
     noteColHeaders.forEach(h => {
@@ -902,13 +992,6 @@ function buildCleanSnapshotForExport(){
       });
       trs += `<tr>${tds}</tr>`;
     });
-
-    let imgsHtml = "";
-    if(currentNoteImages.length){
-      imgsHtml = `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">` +
-        currentNoteImages.map(src => `<img src="${src}" style="max-width:160px;max-height:130px;border:1px solid #94a3b8;border-radius:4px" />`).join("") +
-        `</div>`;
-    }
 
     docWrap.innerHTML = `
       <div class="pdf-doc-header">
@@ -944,13 +1027,40 @@ function buildCleanSnapshotForExport(){
     return docWrap;
   }
 
-  const activeSection = document.getElementById("view-" + currentViewName);
-  if(!activeSection) return null;
-  const clone = activeSection.cloneNode(true);
-  clone.classList.remove("hidden");
-  clone.querySelectorAll(".no-print, button, input, select").forEach(el => el.remove());
-  docWrap.appendChild(clone);
-  return docWrap;
+  if(currentViewName === "saved"){
+    const markets = getStorage(MARKET_KEY).map(m => ({...m, _type:"market"}));
+    const notes = getStorage(NOTE_KEY).map(n => ({...n, _type:"note"}));
+    const all = markets.concat(notes);
+    let rows = all.map((item, i) => `
+      <tr>
+        <td class="num-col" style="width:8%">${i + 1}</td>
+        <td style="width:22%">${item._type === "market" ? "বাজারের হিসাব" : "নোট"}</td>
+        <td style="width:45%">${escapeHtml(item.title || "নামহীন")}</td>
+        <td style="width:25%">${escapeHtml(item.updatedAt || item.createdAt || "")}</td>
+      </tr>
+    `).join("");
+
+    docWrap.innerHTML = `
+      <div class="pdf-doc-header">
+        <h3 class="pdf-doc-title">সেভ করা ফাইলসমূহ</h3>
+        <div class="pdf-doc-sub">${escapeHtml(nowStr)}</div>
+      </div>
+      <table class="pdf-clean-table">
+        <thead>
+          <tr>
+            <th style="width:8%">ক্র:</th>
+            <th style="width:22%">ধরন</th>
+            <th style="width:45%">শিরোনাম</th>
+            <th style="width:25%">তারিখ</th>
+          </tr>
+        </thead>
+        <tbody>${rows || `<tr><td colspan="4" class="num-col">কোনো ফাইল নেই</td></tr>`}</tbody>
+      </table>
+    `;
+    return docWrap;
+  }
+
+  return null;
 }
 
 function getCurrentPdfFilename(){
@@ -996,7 +1106,7 @@ async function generatePdfBlob(){
 async function downloadCurrentPdf(){
   const blob = await generatePdfBlob();
   if(!blob){
-    window.print();
+    triggerSystemPrint();
     return;
   }
   const filename = getCurrentPdfFilename();
@@ -1259,7 +1369,37 @@ function saveMarket(){
   alert("বাজারের হিসাব সেভ হয়েছে!");
 }
 
-// ---------- NOTE GRID ----------
+// ---------- NOTE: WHITE PAGE & MARGIN GRID ----------
+function setNoteMarginMode(isMargin){
+  noteMarginMode = Boolean(isMargin);
+  const btn = document.getElementById("toggleMarginBtn");
+  const gridControls = document.getElementById("noteGridControls");
+  const whiteWrap = document.getElementById("whiteNoteWrap");
+  const sheetWrap = document.getElementById("noteSheetWrap");
+
+  savedSelectionRange = null;
+
+  if(noteMarginMode){
+    btn.textContent = "📄 সাদা পেজ";
+    btn.classList.add("btn-active");
+    gridControls.classList.remove("hidden");
+    whiteWrap.classList.add("hidden");
+    sheetWrap.classList.remove("hidden");
+    renderNoteGrid();
+  } else {
+    syncNoteGridFromDom();
+    btn.textContent = "📏 মার্জিন / ছক টানুন";
+    btn.classList.remove("btn-active");
+    gridControls.classList.add("hidden");
+    sheetWrap.classList.add("hidden");
+    whiteWrap.classList.remove("hidden");
+  }
+}
+
+function toggleNoteMarginMode(){
+  setNoteMarginMode(!noteMarginMode);
+}
+
 function initDefaultNoteGrid(){
   noteColHeaders = ["কলাম 1", "কলাম 2"];
   noteColWidths = [120, 260];
@@ -1388,13 +1528,19 @@ function removeSingleNoteRow(){
   renderNoteGrid();
 }
 
+function getActiveEditableRoot(node){
+  if(!node) return null;
+  const el = node.nodeType === 3 ? node.parentElement : node;
+  if(!el || !el.closest) return null;
+  return noteMarginMode ? el.closest(".note-cell-edit") : el.closest("#whiteNoteEditor");
+}
+
 function saveEditorSelection(){
   const sel = window.getSelection();
   if(!sel || sel.rangeCount === 0) return;
   const range = sel.getRangeAt(0);
-  const container = range.commonAncestorContainer;
-  const cell = container.nodeType === 3 ? container.parentElement.closest(".note-cell-edit") : container.closest && container.closest(".note-cell-edit");
-  if(cell){
+  const editable = getActiveEditableRoot(range.commonAncestorContainer);
+  if(editable){
     savedSelectionRange = range.cloneRange();
   }
 }
@@ -1402,16 +1548,18 @@ function saveEditorSelection(){
 function restoreEditorSelection(){
   const sel = window.getSelection();
   if(!sel) return false;
-  if(savedSelectionRange){
+  if(savedSelectionRange && getActiveEditableRoot(savedSelectionRange.commonAncestorContainer)){
     sel.removeAllRanges();
     sel.addRange(savedSelectionRange);
     return true;
   }
-  const firstCell = document.querySelector(".note-cell-edit");
-  if(firstCell){
-    firstCell.focus();
+  const fallbackTarget = noteMarginMode
+    ? document.querySelector(".note-cell-edit")
+    : document.getElementById("whiteNoteEditor");
+  if(fallbackTarget){
+    fallbackTarget.focus();
     const r = document.createRange();
-    r.selectNodeContents(firstCell);
+    r.selectNodeContents(fallbackTarget);
     r.collapse(false);
     sel.removeAllRanges();
     sel.addRange(r);
@@ -1548,6 +1696,10 @@ function clearHighlightOnSelection(){
 function newNote(existingData = null){
   currentNoteId = existingData ? existingData.id : null;
   document.getElementById("noteTitle").value = existingData ? existingData.title : "";
+
+  const whiteEditor = document.getElementById("whiteNoteEditor");
+  whiteEditor.innerHTML = existingData && existingData.whiteHtml ? existingData.whiteHtml : "";
+
   if(existingData && Array.isArray(existingData.noteColWidths) && Array.isArray(existingData.noteGridRows)){
     noteColHeaders = Array.isArray(existingData.noteColHeaders)
       ? [...existingData.noteColHeaders]
@@ -1560,6 +1712,11 @@ function newNote(existingData = null){
     noteGridRows = Array.from({length: 10}, () => ["", ""]);
   }
   renderNoteGrid();
+
+  // Default to white page when opening new note; open in margin mode only if saved with margin mode
+  const shouldStartMargin = Boolean(existingData && existingData.isMarginMode);
+  setNoteMarginMode(shouldStartMargin);
+
   currentNoteImages = existingData && Array.isArray(existingData.images) ? [...existingData.images] : [];
   renderNoteAttachments();
   showView("note");
@@ -1597,10 +1754,14 @@ function removeNoteImage(i){
 function saveNote(){
   syncNoteGridFromDom();
   const title = document.getElementById("noteTitle").value.trim() || "নামহীন নোট";
-  const cleanedRows = noteGridRows.map(r => r.map(c => c.replace(/\u200B/g, "").trim()));
-  const plainText = document.getElementById("noteBody").innerText.replace(/\u200B/g, "").trim();
+  const whiteHtml = document.getElementById("whiteNoteEditor").innerHTML.replace(/\u200B/g, "").trim();
+  const whitePlain = document.getElementById("whiteNoteEditor").innerText.replace(/\u200B/g, "").trim();
 
-  if(!plainText && currentNoteImages.length === 0){
+  const cleanedRows = noteGridRows.map(r => r.map(c => c.replace(/\u200B/g, "").trim()));
+  const gridPlain = document.getElementById("noteBody").innerText.replace(/\u200B/g, "").trim();
+  const combinedPlain = (whitePlain + " " + gridPlain).trim();
+
+  if(!combinedPlain && currentNoteImages.length === 0){
     alert("নোটের কিছু লেখা বা ছবি যুক্ত করুন।");
     return;
   }
@@ -1608,12 +1769,24 @@ function saveNote(){
   const list = getStorage(NOTE_KEY);
   const now = new Date().toLocaleString("bn-BD");
 
+  const payload = {
+    title,
+    isMarginMode: noteMarginMode,
+    whiteHtml,
+    noteColHeaders,
+    noteColWidths,
+    noteGridRows: cleanedRows,
+    plainText: combinedPlain,
+    images: currentNoteImages,
+    updatedAt: now
+  };
+
   if(currentNoteId){
     const idx = list.findIndex(x => x.id === currentNoteId);
-    if(idx > -1) list[idx] = {...list[idx], title, noteColHeaders, noteColWidths, noteGridRows: cleanedRows, plainText, images: currentNoteImages, updatedAt: now};
+    if(idx > -1) list[idx] = {...list[idx], ...payload};
   } else {
     currentNoteId = "n_" + Date.now();
-    list.unshift({id: currentNoteId, title, noteColHeaders, noteColWidths, noteGridRows: cleanedRows, plainText, images: currentNoteImages, createdAt: now, updatedAt: now});
+    list.unshift({id: currentNoteId, ...payload, createdAt: now});
   }
   setStorage(NOTE_KEY, list);
   alert("নোট সেভ হয়েছে!");
