@@ -449,21 +449,23 @@
 
   .hidden{display:none !important}
 
+  #printOnlyArea{
+    display:none;
+  }
+
   @page{
     size:A4 portrait;
     margin:6mm;
   }
   @media print{
-    body *{
-      visibility:hidden !important;
-    }
-    #printOnlyArea, #printOnlyArea *{
-      visibility:visible !important;
+    body > .app,
+    body > .pdf-modal,
+    body > .photo-lightbox{
+      display:none !important;
     }
     #printOnlyArea{
-      position:absolute !important;
-      left:0 !important;
-      top:0 !important;
+      display:block !important;
+      position:static !important;
       width:100% !important;
       background:#ffffff !important;
       padding:0 !important;
@@ -909,7 +911,17 @@ async function deletePhotoFromDb(id){
   });
 }
 
+function clearPrintArtifacts(){
+  const printArea = document.getElementById("printOnlyArea");
+  if(printArea) printArea.innerHTML = "";
+  const pdfPreview = document.getElementById("pdfPreviewContent");
+  if(pdfPreview) pdfPreview.innerHTML = "";
+  const pdfModal = document.getElementById("pdfModal");
+  if(pdfModal) pdfModal.classList.add("hidden");
+}
+
 function initApp(){
+  clearPrintArtifacts();
   document.getElementById("watermarkBox").innerHTML = `
     <div class="diagonal-watermark-text">MD. Bayazid Hossen</div>
   `;
@@ -944,6 +956,7 @@ function updateNavActiveState(){
 }
 
 function showView(name){
+  clearPrintArtifacts();
   currentViewName = name;
   ["home","market","note","saved","age"].forEach(v=>{
     document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
@@ -957,6 +970,10 @@ function showView(name){
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
+window.addEventListener("afterprint", () => {
+  clearPrintArtifacts();
+});
+
 // ---------- PRINT FIX ----------
 function triggerSystemPrint(){
   const snap = buildCleanSnapshotForExport();
@@ -969,6 +986,12 @@ function triggerSystemPrint(){
     window.focus();
     window.print();
   } catch(e){}
+  setTimeout(() => {
+    const modal = document.getElementById("pdfModal");
+    if(modal && modal.classList.contains("hidden")){
+      printArea.innerHTML = "";
+    }
+  }, 600);
 }
 
 function printFullPage(){
@@ -992,6 +1015,12 @@ function printFullPage(){
     } catch(e){
       openPdfPreview();
     }
+    setTimeout(() => {
+      const modal = document.getElementById("pdfModal");
+      if(modal && modal.classList.contains("hidden")){
+        printArea.innerHTML = "";
+      }
+    }, 600);
   }
 }
 
@@ -1176,6 +1205,8 @@ function openPdfPreview(){
 
 function closePdfPreview(){
   document.getElementById("pdfModal").classList.add("hidden");
+  document.getElementById("pdfPreviewContent").innerHTML = "";
+  document.getElementById("printOnlyArea").innerHTML = "";
 }
 
 async function generatePdfBlob(){
@@ -1782,6 +1813,7 @@ function clearHighlightOnSelection(){
 }
 
 async function newNote(existingData = null){
+  clearPrintArtifacts();
   currentNoteId = existingData ? existingData.id : null;
   document.getElementById("noteTitle").value = existingData ? existingData.title : "";
 
